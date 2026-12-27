@@ -1,6 +1,6 @@
 // Offline support: cache the app shell, serve cache first, refresh in background.
 // Bump VERSION whenever you deploy changes so phones pick up the new files.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `cube-trainer-${VERSION}`;
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',

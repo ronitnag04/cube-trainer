@@ -149,7 +149,6 @@ function renderCase(item) {
     ${angleBar}
     <div class="hero ${item.set}">${diagram(item)}</div>
     <p class="muted center">${esc(item.nickname ? `${item.nickname} · ` : '')}${esc(item.group)}</p>
-    ${item.angle ? `<p class="muted center small">Seen from above as you hold it: green front at the bottom. The ${angleLabel(item.angle).toLowerCase()} slot is outlined.</p>` : ''}
 
     <div class="segmented status-pick">${['new', 'learning', 'learned'].map((s) => `<button data-status="${s}" class="${s === st ? 'on' : ''}">${STATUS_LABEL[s]}</button>`).join('')}</div>
 
