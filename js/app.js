@@ -147,9 +147,9 @@ function renderCase(item) {
 
   page(title, `
     ${angleBar}
-    <div class="hero">${diagram(item)}</div>
+    <div class="hero ${item.set}">${diagram(item)}</div>
     <p class="muted center">${esc(item.nickname ? `${item.nickname} · ` : '')}${esc(item.group)}</p>
-    ${item.angle && item.angle !== 'FR' ? `<p class="muted center small">Picture is turned so the ${angleLabel(item.angle).toLowerCase()} slot faces you. Hold the cube green-front for the moves.</p>` : ''}
+    ${item.angle ? `<p class="muted center small">Seen from above as you hold it: green front at the bottom. The ${angleLabel(item.angle).toLowerCase()} slot is outlined.</p>` : ''}
 
     <div class="segmented status-pick">${['new', 'learning', 'learned'].map((s) => `<button data-status="${s}" class="${s === st ? 'on' : ''}">${STATUS_LABEL[s]}</button>`).join('')}</div>
 

@@ -134,6 +134,8 @@ body.in-session .tabs { display: none; }
 
 .hero { width: 60%; max-width: 260px; margin: 8px auto; }
 .hero .diagram { width: 100%; display: block; }
+.hero.f2l { width: 88%; max-width: 360px; }
+.case-card .diagram, .result-diagram .diagram { width: 90%; }
 
 textarea {
   width: 100%; background: var(--card-2); color: var(--text); border: 0; border-radius: 10px;

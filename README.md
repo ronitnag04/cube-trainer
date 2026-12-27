@@ -55,7 +55,7 @@ index.html, manifest.webmanifest, sw.js   app shell, PWA manifest, offline cache
 css/styles.css                            iOS-style dark UI
 js/cube.js        sticker-level cube simulator, notation parser
 js/cases.js       trainable items, case states, scrambles, algorithm checking
-js/render.js      SVG diagrams (3D view for F2L, top view for OLL/PLL)
+js/render.js      SVG diagrams (F2L: folded-out top view as held, slot outlined; OLL/PLL: top view)
 js/app.js         router and screens (library, case, train, select, session, settings)
 js/store.js       localStorage persistence
 js/data/          F2L (generated), OLL, PLL algorithm data
