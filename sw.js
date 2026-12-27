@@ -1,6 +1,6 @@
 // Offline support: cache the app shell, serve cache first, refresh in background.
 // Bump VERSION whenever you deploy changes so phones pick up the new files.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `cube-trainer-${VERSION}`;
 const FILES = [
   './', './index.html', './manifest.webmanifest', './css/styles.css',
@@ -10,7 +10,10 @@ const FILES = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's HTTP cache (GitHub Pages allows 10 min),
+  // so a new VERSION never stores stale copies of the old files.
+  const fresh = FILES.map((f) => new Request(f, { cache: 'reload' }));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(fresh)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {
