@@ -3,6 +3,8 @@
 <head><meta charset="utf-8"><title>running</title></head>
 <body>
 <pre id="out">running…</pre>
+<!-- cubejs on the page too, to cross-check the facelet layout -->
+<script src="../js/vendor/cubejs/cube.js"></script>
 <script type="module">
   import('./tests.js').catch((e) => {
     document.getElementById('out').textContent = 'ERROR ' + e.stack;

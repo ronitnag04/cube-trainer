@@ -3,6 +3,6 @@
 export const ANGLES = [
   { id: 'FR', label: 'Front Right', corner: [1, -1, 1], edge: [1, 0, 1] },
   { id: 'FL', label: 'Front Left', corner: [-1, -1, 1], edge: [-1, 0, 1] },
-  { id: 'BR', label: 'Back Right', corner: [1, -1, -1], edge: [1, 0, -1] },
   { id: 'BL', label: 'Back Left', corner: [-1, -1, -1], edge: [-1, 0, -1] },
+  { id: 'BR', label: 'Back Right', corner: [1, -1, -1], edge: [1, 0, -1] },
 ];

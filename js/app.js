@@ -1,6 +1,9 @@
-import { SETS, ITEMS, ITEM_BY_KEY, itemsInSet, casesInSet, f2lKey, scrambleFor, checkAlg, aufMoves } from './cases.js';
+import { SETS, ITEMS, ITEM_BY_KEY, itemsInSet, casesInSet, f2lKey, scrambleFor, checkAlg, aufMoves, describe, sameAlg, normAlg } from './cases.js';
+import { parseAlg } from './cube.js';
 import { ANGLES } from './angles.js';
 import { diagram } from './render.js';
+import { animateMove } from './anim.js';
+import { f2lScramble, warmUp } from './scrambler.js';
 import * as store from './store.js';
 
 const $app = document.getElementById('app');
@@ -8,22 +11,42 @@ const $tabs = document.getElementById('tabs');
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (ms) => (ms == null ? '–' : (ms / 1000).toFixed(2));
-const algOf = (item) => store.data.custom[item.key] ?? item.alg;
+/**
+ * The algorithm in use for an item. A saved choice is matched against the
+ * listed algorithms ignoring ( ) groupings, so the listed text is shown.
+ */
+const algOf = (item) => {
+  const chosen = store.data.custom[item.key];
+  if (!chosen) return item.alg;
+  const mine = store.data.mine[item.key];
+  return [mine, ...item.algs.map((a) => a.alg)].find((a) => sameAlg(a, chosen)) ?? chosen;
+};
+
+/** How an algorithm is shown: the user's chosen ( ) grouping, else the listed text. */
+const displayAlg = (item, alg) => store.data.groupings[item.key]?.[normAlg(alg)]?.selected ?? alg;
+const shownAlg = (item) => displayAlg(item, algOf(item));
 const angleLabel = (id) => ANGLES.find((a) => a.id === id)?.label ?? '';
 const STATUS_LABEL = { new: 'Not started', learning: 'Learning', learned: 'Learned' };
 
-const countRot = (alg) => {
-  const toks = alg.replace(/[()]/g, ' ').trim().split(/\s+/);
-  return {
-    rotations: toks.filter((t) => /^[xyz]/.test(t)).length,
-    wide: toks.filter((t) => /^[du]/.test(t)).length,
-  };
-};
-const rotBadge = ({ rotations, wide }) => {
-  if (rotations) return `<span class="badge warn">${rotations} rotation${rotations > 1 ? 's' : ''}</span>`;
-  if (wide) return '<span class="badge">d/u move</span>';
-  return '<span class="badge good">No rotation</span>';
-};
+// SF Symbols-style chevron: thin stroke, rounded caps and join. `dir` is the way it points.
+const ROT = { right: 0, down: 90, left: 180, up: 270 };
+const chevron = (dir = 'right', cls = '') => `<svg class="chev-icon ${cls}" viewBox="0 0 10 16" aria-hidden="true" style="transform: rotate(${ROT[dir]}deg)"><path d="M2.5 2 L8 8 L2.5 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/** One line of algorithm metadata: move count, rotations, source, votes. */
+function algMeta(a) {
+  const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const tags = [
+    `<span class="meta">${plural(a.moves, 'move')}</span>`,
+    a.rotations
+      ? `<span class="meta warn">${plural(a.rotations, 'rotation')}</span>`
+      : '<span class="meta good">No rotation</span>',
+    a.sources?.length ? `<span class="meta src">${esc(a.sources.join(' · '))}</span>` : '',
+    a.votes ? `<span class="meta src">${plural(a.votes, 'vote')}</span>` : '',
+  ];
+  return tags.join('');
+}
+
+
 
 // ---- router ----------------------------------------------------------------
 
@@ -35,7 +58,7 @@ function route() {
   const params = new URLSearchParams(query);
   const parts = path.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   const [view, arg] = parts;
-  const tab = !view || view === 'set' || view === 'case' ? 'algs' : view === 'settings' ? 'settings' : 'train';
+  const tab = !view || ['set', 'case', 'notation'].includes(view) ? 'algs' : view === 'settings' ? 'settings' : 'train';
   $tabs.querySelectorAll('a').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
   document.body.classList.toggle('in-session', view === 'session');
 
@@ -46,6 +69,7 @@ function route() {
   if (view === 'select' && SETS[arg]) return renderSelect(arg);
   if (view === 'session' && SETS[arg]) return renderSession(arg, params);
   if (view === 'settings') return renderSettings();
+  if (view === 'notation') return renderNotation();
   location.hash = '#/';
 }
 
@@ -54,7 +78,7 @@ window.addEventListener('hashchange', route);
 function page(title, body, { back } = {}) {
   $app.innerHTML = `
     <header class="nav">
-      ${back ? `<a class="back" href="${back.href}">‹ ${esc(back.label)}</a>` : '<span></span>'}
+      ${back ? `<a class="back" href="${back.href}">${chevron('left')}${esc(back.label)}</a>` : '<span></span>'}
     </header>
     <h1 class="large-title">${esc(title)}</h1>
     ${body}`;
@@ -82,10 +106,77 @@ function renderLibrary() {
           <div class="bar"><span style="width:${(100 * p.learned) / p.total}%"></span></div>
           <div class="muted small">${p.learned}/${p.total} learned</div>
         </div>
-        <span class="chev">›</span>
+        ${chevron('right', 'row-chev')}
       </a>`;
   }).join('');
-  page('Algorithms', `<section class="list">${cards}</section>`);
+  page('Algorithms', `<section class="list">${cards}</section>
+    <h2 class="section">Learn</h2>
+    <a class="card link-row" href="#/notation">
+      <div><div>Notation</div><div class="muted small">Animations of every move: face, wide, slice and rotations</div></div>
+      ${chevron('right', 'row-chev')}
+    </a>`);
+}
+
+// ---- notation ---------------------------------------------------------------
+
+const NOTATION = [
+  {
+    title: 'Face turns',
+    text: 'Turn one outer face clockwise.',
+    moves: [['R', 'Right'], ['L', 'Left'], ['U', 'Up'], ['D', 'Down'], ['F', 'Front'], ['B', 'Back']],
+  },
+  {
+    title: 'Wide turns',
+    text: 'Lowercase letters turn the outer face and the middle layer next to it together. Also written Rw, Lw, etc.',
+    moves: [['r', 'Right wide (Rw)'], ['l', 'Left wide (Lw)'], ['u', 'Up wide (Uw)'], ['d', 'Down wide (Dw)'], ['f', 'Front wide (Fw)'], ['b', 'Back wide (Bw)']],
+  },
+  {
+    title: 'Slice turns',
+    text: 'Turn only a middle layer. M follows the direction of L, E follows D, and S follows F.',
+    moves: [['M', 'Middle (like L)'], ['E', 'Equator (like D)'], ['S', 'Standing (like F)']],
+  },
+  {
+    title: 'Cube rotations',
+    text: 'Turn the whole cube in your hands. x follows R, y follows U, and z follows F.',
+    moves: [['x', 'Like R'], ['y', 'Like U'], ['z', 'Like F']],
+  },
+];
+
+function renderNotation() {
+  page('Notation', `
+    ${NOTATION.map((s) => `
+      <h2 class="section">${s.title}</h2>
+      <p class="muted small notation-text">${s.text}</p>
+      <div class="notation-grid">${s.moves.map(([m, label]) => `
+        <div class="notation-card" data-move="${m}">
+          <div class="anim-box"></div>
+          <div class="notation-label"><span class="alg big">${m}</span> <span class="muted small">${esc(label)}</span></div>
+          <div class="segmented variant-pick">${['', "'", '2'].map((v) => `<button data-variant="${v}">${m}${v}</button>`).join('')}</div>
+        </div>`).join('')}
+      </div>`).join('')}`, { back: { href: '#/', label: 'Algorithms' } });
+
+  // All cubes start still. Tapping a move plays it on repeat on that card only;
+  // tapping any other move switches to it, and leaving the page stops it.
+  let playing = null;
+  const stopPlaying = () => {
+    if (!playing) return;
+    playing.anim.stop();
+    playing.card.querySelectorAll('[data-variant]').forEach((x) => x.classList.remove('on'));
+    playing = null;
+  };
+
+  $app.querySelectorAll('.notation-card').forEach((card) => {
+    const anim = animateMove(card.querySelector('.anim-box'), card.dataset.move);
+    card.querySelectorAll('[data-variant]').forEach((b) => b.addEventListener('click', () => {
+      if (playing?.card !== card) stopPlaying();
+      card.querySelectorAll('[data-variant]').forEach((x) => x.classList.toggle('on', x === b));
+      anim.setVariant(b.dataset.variant);
+      anim.start();
+      playing = { card, anim };
+    }));
+  });
+
+  cleanup = stopPlaying;
 }
 
 // ---- set (case grid) -------------------------------------------------------
@@ -113,7 +204,7 @@ function renderSet(set, params) {
   }).join('');
   page(SETS[set].title, `
     ${angleBar}${filterBar}${groups || '<p class="empty">No cases match this filter.</p>'}
-    <a class="button primary floating" href="#/train/${set}">Train ${SETS[set].title}</a>`,
+    <a class="action-bar" href="#/train/${set}">Train ${SETS[set].title}${chevron('right')}</a>`,
   { back: { href: '#/', label: 'Algorithms' } });
 }
 
@@ -125,7 +216,7 @@ function caseCard(item) {
       ${diagram(item)}
       <div class="case-name">${esc(item.name)}</div>
       ${item.nickname ? `<div class="muted small">${esc(item.nickname)}</div>` : ''}
-      <div class="alg small">${esc(algOf(item))}</div>
+      <div class="alg small">${esc(shownAlg(item))}</div>
     </a>`;
 }
 
@@ -138,10 +229,47 @@ function renderCase(item) {
   const angleBar = item.angle ? `
     <div class="segmented">${ANGLES.map((a) => `<a href="#/case/${f2lKey(item.caseId, a.id)}" class="${a.id === item.angle ? 'on' : ''}">${a.id}</a>`).join('')}</div>` : '';
   const main = algOf(item);
-  const algRows = [
-    ...(custom && !item.algs.some((a) => a.alg === custom) ? [{ alg: custom, sources: ['My algorithm'], ...countRot(custom) }] : []),
+  // older saves kept a typed algorithm only as the main choice
+  const mine = store.data.mine[item.key] ?? (custom && !item.algs.some((a) => sameAlg(a.alg, custom)) ? custom : null);
+  let mineInfo = null;
+  if (mine) { try { mineInfo = describe(mine, { sources: ['My algorithm'], mine: true }); } catch { /* unparsable old save */ } }
+  const options = [
+    ...(mineInfo && !item.algs.some((a) => sameAlg(a.alg, mine)) ? [mineInfo] : []),
     ...item.algs,
   ];
+  const mainInfo = options.find((o) => sameAlg(o.alg, main));
+  const alts = options.filter((o) => !sameAlg(o.alg, main));
+  const open = openAlts.has(item.key);
+  const mainShown = displayAlg(item, main);
+  // Algorithms that can carry ( ) groupings, by id: 'm' = main, 0.. = alternates.
+  const byId = { m: main, ...Object.fromEntries(alts.map((o, i) => [i, o.alg])) };
+  // Grouping options of one algorithm: the listed text, then the user's own versions.
+  const groupOpts = (alg) => {
+    const saved = store.data.groupings[item.key]?.[normAlg(alg)]?.options ?? [];
+    return [{ text: alg, original: true }, ...saved.filter((t) => t !== alg).map((text) => ({ text }))];
+  };
+  // Indented sub-rows under an algorithm row: its groupings (once any are saved) and the inline editor.
+  const groupBlock = (id) => {
+    const alg = byId[id];
+    const opts = groupOpts(alg);
+    const shown = displayAlg(item, alg);
+    return `
+      <div class="grp-sub" data-grp-of="${id}">
+        ${opts.length > 1 ? opts.map((g, k) => `
+          <div class="grp-row">
+            <button class="grp-opt ${g.text === shown ? 'on' : ''}" data-grp="${id}:${k}" aria-pressed="${g.text === shown}">
+              <span class="alg">${esc(g.text)}</span>${g.text === shown ? '<span class="grp-check" aria-label="in use">✓</span>' : ''}
+            </button>
+            ${g.original ? '<span class="grp-del-space"></span>' : `<button class="grp-del" data-grp-del="${id}:${k}" aria-label="Delete grouping">×</button>`}
+          </div>`).join('') : ''}
+        <div class="grp-form" hidden>
+          <textarea rows="2" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Grouping">${esc(shown)}</textarea>
+          <div class="row"><button class="button plain" data-grp-cancel>Cancel</button><button class="button" data-grp-save="${id}">Save grouping</button></div>
+          <p class="small grp-msg"></p>
+        </div>
+      </div>`;
+  };
+  const pencil = (id) => `<button class="grp-edit" data-grp-edit="${id}" aria-label="Edit grouping"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2l3 3L5.5 13.5 2 14l.5-3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>`;
   const title = item.angle ? `${item.name} · ${angleLabel(item.angle)}` : item.name;
   const backHref = `#/set/${item.set}${item.angle ? `?angle=${item.angle}` : ''}`;
 
@@ -152,27 +280,41 @@ function renderCase(item) {
 
     <div class="segmented status-pick">${['new', 'learning', 'learned'].map((s) => `<button data-status="${s}" class="${s === st ? 'on' : ''}">${STATUS_LABEL[s]}</button>`).join('')}</div>
 
-    <h2 class="section">Algorithms${item.angle ? ` for ${angleLabel(item.angle)}` : ''}</h2>
-    <div class="card">
-      ${algRows.map((r) => `
-        <div class="alg-row ${r.alg === main ? 'main' : ''}">
-          <div class="alg big">${esc(r.alg)}</div>
-          <div class="alg-meta">
-            ${rotBadge(r)}
-            <span class="muted small">${esc(r.sources.join(' · '))}${r.votes ? ` · ${r.votes} votes` : ''}</span>
-            ${r.alg === main ? '<span class="badge on">Training</span>' : `<button class="plain-link small" data-use="${esc(r.alg)}">Use this</button>`}
-          </div>
-        </div>`).join('')}
-    </div>
-
-    <h2 class="section">My algorithm</h2>
-    <div class="card">
-      <textarea id="custom" rows="2" placeholder="Type your own algorithm, e.g. R U R' U'" autocapitalize="characters" autocomplete="off" spellcheck="false">${esc(custom ?? '')}</textarea>
-      <div class="row">
-        <button class="button" id="save-custom">Check &amp; save</button>
-        ${custom ? '<button class="button plain" id="clear-custom">Remove</button>' : ''}
+    <h2 class="section">Algorithm</h2>
+    <div class="card alg-card">
+      <button class="main-alg" id="toggle-alts" aria-expanded="${open}">
+        <span class="alg big">${esc(mainShown)}</span>
+        <span class="more">${alts.length ? `${alts.length} more` : 'Add'} ${chevron(open ? 'up' : 'down')}</span>
+      </button>
+      <div class="alts" ${open ? '' : 'hidden'}>
+        ${mainInfo ? `<div class="main-block">
+          <div class="main-meta"><div class="alt-meta">${algMeta(mainInfo)}</div>${pencil('m')}</div>
+          ${groupBlock('m')}
+        </div>` : ''}
+        ${alts.map((o, i) => `
+          <div class="alt-row" data-i="${i}">
+            <div class="alt-head">
+              <button class="alt-pick" data-pick="${i}">
+                <span class="alg">${esc(displayAlg(item, o.alg))}</span>
+                <span class="alt-meta">${algMeta(o)}</span>
+              </button>
+              ${pencil(i)}
+            </div>
+            ${groupBlock(i)}
+            <div class="confirm" hidden>
+              <span class="small">Make this the main algorithm?</span>
+              <button class="button plain" data-cancel>Cancel</button>
+              <button class="button primary" data-confirm="${i}">Make main</button>
+            </div>
+            ${o.mine ? '<button class="plain-link small bad" data-delete-mine>Delete my algorithm</button>' : ''}
+          </div>`).join('')}
+        <div class="mine-form">
+          <div class="muted small">${mine ? 'Replace my algorithm' : 'Add my algorithm'}</div>
+          <textarea id="custom" rows="2" placeholder="e.g. (R U R' U') (R' F R F')" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
+          <div class="row"><button class="button" id="save-custom">Check &amp; save</button></div>
+          <p id="custom-msg" class="small"></p>
+        </div>
       </div>
-      <p id="custom-msg" class="small"></p>
     </div>
 
     <h2 class="section">Setup</h2>
@@ -192,24 +334,106 @@ function renderCase(item) {
     store.setStatus(item.key, b.dataset.status);
     renderCase(item);
   }));
+  const rerender = () => { const y = window.scrollY; renderCase(item); window.scrollTo(0, y); };
+  const setMain = (alg) => {
+    // the first listed algorithm is the default, so choosing it clears the override
+    store.setCustom(item.key, sameAlg(alg, item.alg) ? null : alg);
+  };
+  $app.querySelector('#toggle-alts').addEventListener('click', () => {
+    if (openAlts.has(item.key)) openAlts.delete(item.key); else openAlts.add(item.key);
+    rerender();
+  });
+  $app.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+    $app.querySelectorAll('.alt-row .confirm').forEach((c) => { c.hidden = true; });
+    b.closest('.alt-row').querySelector('.confirm').hidden = false;
+  }));
+  $app.querySelectorAll('[data-cancel]').forEach((b) => b.addEventListener('click', () => {
+    b.closest('.confirm').hidden = true;
+  }));
+  $app.querySelectorAll('[data-confirm]').forEach((b) => b.addEventListener('click', () => {
+    setMain(alts[Number(b.dataset.confirm)].alg);
+    rerender();
+  }));
+  $app.querySelector('[data-delete-mine]')?.addEventListener('click', () => {
+    if (!confirm('Delete your algorithm for this case?')) return;
+    if (sameAlg(main, mine)) store.setCustom(item.key, null);
+    store.setMine(item.key, null);
+    rerender();
+  });
+  // ---- ( ) groupings, per algorithm (main and alternates)
+  const parseRef = (ref) => { const [id, k] = ref.split(':'); return { alg: byId[id], k: Number(k) }; };
+  $app.querySelectorAll('[data-grp-edit]').forEach((b) => b.addEventListener('click', () => {
+    const form = $app.querySelector(`[data-grp-of="${b.dataset.grpEdit}"] .grp-form`);
+    const opening = form.hidden;
+    $app.querySelectorAll('.grp-form').forEach((f) => { f.hidden = true; });
+    form.hidden = !opening;
+    if (opening) form.querySelector('textarea').focus({ preventScroll: true });
+  }));
+  $app.querySelectorAll('[data-grp-cancel]').forEach((b) => b.addEventListener('click', () => {
+    b.closest('.grp-form').hidden = true;
+  }));
+  $app.querySelectorAll('[data-grp-save]').forEach((b) => b.addEventListener('click', () => {
+    const form = b.closest('.grp-form');
+    const alg = byId[b.dataset.grpSave];
+    const text = form.querySelector('textarea').value.trim().replace(/\s+/g, ' ');
+    const msg = form.querySelector('.grp-msg');
+    const err = groupingError(text, alg);
+    msg.textContent = err ?? 'Grouping saved.';
+    msg.className = `small grp-msg ${err ? 'bad' : 'good'}`;
+    if (err) return;
+    if (text === alg) store.selectGrouping(item.key, normAlg(alg), null);
+    else store.addGrouping(item.key, normAlg(alg), text);
+    setTimeout(rerender, 400);
+  }));
+  $app.querySelectorAll('[data-grp]').forEach((b) => b.addEventListener('click', () => {
+    const { alg, k } = parseRef(b.dataset.grp);
+    const g = groupOpts(alg)[k];
+    store.selectGrouping(item.key, normAlg(alg), g.original ? null : g.text);
+    rerender();
+  }));
+  $app.querySelectorAll('[data-grp-del]').forEach((b) => b.addEventListener('click', () => {
+    const { alg, k } = parseRef(b.dataset.grpDel);
+    if (!confirm('Delete this grouping?')) return;
+    store.deleteGrouping(item.key, normAlg(alg), groupOpts(alg)[k].text);
+    rerender();
+  }));
+
   $app.querySelector('#save-custom').addEventListener('click', () => {
     const text = $app.querySelector('#custom').value.trim();
     const msg = $app.querySelector('#custom-msg');
     const r = checkAlg(item, text);
-    msg.textContent = r.message;
-    msg.className = `small ${r.ok ? 'good' : 'bad'}`;
-    if (r.ok) { store.setCustom(item.key, r.alg); setTimeout(() => renderCase(item), 900); }
-  });
-  $app.querySelectorAll('[data-use]').forEach((b) => b.addEventListener('click', () => {
-    // the first listed algorithm is the default, so choosing it clears the override
-    store.setCustom(item.key, b.dataset.use === item.alg ? null : b.dataset.use);
-    renderCase(item);
-  }));
-  $app.querySelector('#clear-custom')?.addEventListener('click', () => {
-    store.setCustom(item.key, null);
-    renderCase(item);
+    if (!r.ok) { msg.textContent = r.message; msg.className = 'small bad'; return; }
+    // Same moves as an algorithm already listed: keep it as a grouping of that one.
+    const existing = options.find((o) => sameAlg(o.alg, r.alg));
+    if (existing) {
+      if (r.alg !== existing.alg) store.addGrouping(item.key, normAlg(existing.alg), r.alg);
+      msg.textContent = 'Same moves as an algorithm already in the list, so it was saved as a grouping of that algorithm.';
+    } else {
+      if (sameAlg(main, mine)) setMain(r.alg); // replacing the algorithm currently in use
+      store.setMine(item.key, r.alg);
+      msg.textContent = `${r.message} Saved to the list above.`;
+    }
+    msg.className = 'small good';
+    setTimeout(rerender, 1100);
   });
 }
+
+/** Problem with a proposed grouping of `base`, or null when it is fine. */
+function groupingError(text, base) {
+  if (!text) return 'Enter the algorithm with brackets.';
+  let depth = 0;
+  for (const ch of text) {
+    if (ch === '(') depth++;
+    if (ch === ')' && --depth < 0) return 'A ) has no matching (.';
+  }
+  if (depth) return 'A ( is missing its ).';
+  try { parseAlg(text); } catch (e) { return e.message; }
+  if (!sameAlg(text, base)) return 'Only brackets can change here. To use different moves, add your own algorithm below.';
+  return null;
+}
+
+// Which case pages have their alternate-algorithm section open (per session).
+const openAlts = new Set();
 
 // ---- trainer setup ---------------------------------------------------------
 
@@ -218,6 +442,7 @@ function selectionOf(set) {
 }
 
 function renderTrain(set) {
+  if (set === 'f2l') warmUp(); // build the scramble solver's tables before the session starts
   store.data.settings.lastSet = set;
   store.save();
   const sel = selectionOf(set);
@@ -229,7 +454,7 @@ function renderTrain(set) {
     <h2 class="section">Cases</h2>
     <a class="card link-row" href="#/select/${set}">
       <div><div>Choose cases${set === 'f2l' ? ' &amp; slots' : ''}</div><div class="muted small">${summary}</div></div>
-      <span class="chev">›</span>
+      ${chevron('right', 'row-chev')}
     </a>
 
     <h2 class="section">Order</h2>
@@ -313,7 +538,7 @@ function renderSelect(set) {
     page(`Select ${SETS[set].title}`, `
       <p class="muted">${set === 'f2l' ? `Tap a slot to toggle that case/slot pair. Tap the diagram to toggle the whole case. ${f2lSummary([...sel])}.` : `${sel.size} selected.`}</p>
       ${quick}${groups}${presetBlock}
-      <button class="button primary floating" data-act="done">Done</button>`,
+      <button class="action-bar" data-act="done">Done${chevron('right')}</button>`,
     { back: { href: `#/train/${set}`, label: 'Train' } });
     window.scrollTo(0, scrollY);
 
@@ -381,11 +606,13 @@ function renderSession(set, params) {
   let holdTimer = null;
   let raf = null;
   let lastKey = null;
+  let scrambleToken = 0;
+  if (set === 'f2l') warmUp();
 
   $app.innerHTML = `
     <div class="session">
       <header class="session-top">
-        <a class="back" href="${only ? `#/case/${only}` : `#/train/${set}`}">‹ End</a>
+        <a class="back" href="${only ? `#/case/${only}` : `#/train/${set}`}">${chevron('left')}End</a>
         <span class="muted small" id="progress"></span>
       </header>
       <div class="scramble" id="scramble"></div>
@@ -415,24 +642,46 @@ function renderSession(set, params) {
     }
     lastKey = current.key;
     auf = randomAuf && set !== 'f2l' ? Math.floor(Math.random() * 4) : 0;
-    $app.querySelector('#scramble').textContent = scrambleFor(current, auf);
+    const $scramble = $app.querySelector('#scramble');
+    if (set === 'f2l') {
+      // random-state scramble that doesn't reveal the case; setup moves if the solver isn't available
+      const item = current;
+      const token = ++scrambleToken;
+      $scramble.textContent = 'Generating scramble…';
+      $scramble.classList.add('loading');
+      f2lScramble(item).then((s) => {
+        if (token !== scrambleToken) return; // moved on to another case
+        $scramble.classList.remove('loading');
+        $scramble.textContent = s ?? scrambleFor(item);
+      });
+    } else {
+      $scramble.classList.remove('loading');
+      $scramble.textContent = scrambleFor(current, auf);
+    }
     $app.querySelector('#progress').textContent = recap ? `${total - queue.length}/${total}` : `${total} in pool`;
     $result.hidden = true;
+    syncPeek();
     $timer.textContent = '0.00';
     timerState = 'idle';
     $pad.className = 'timer-pad';
     $hint.textContent = 'Hold, then release to start';
   }
 
+  // "Show case" opens the case card; while it is open the button reads "Hide case".
+  function syncPeek() {
+    $app.querySelector('#peek').textContent = $result.hidden ? 'Show case' : 'Hide case';
+  }
+
   function showResult(ms) {
     const stats = store.statsFor(current.key);
     $result.hidden = false;
+    syncPeek();
     $result.innerHTML = `
       <div class="result-diagram">${diagram(current)}</div>
       <div class="result-info">
         <div class="case-name">${esc(current.name)}${current.angle ? ` · ${current.angle}` : ''}${current.nickname ? ` <span class="muted">${esc(current.nickname)}</span>` : ''}</div>
         ${auf ? `<div class="muted small">Do ${aufMoves(4 - auf)} first, then:</div>` : ''}
-        <div class="alg">${esc(algOf(current))}</div>
+        <div class="alg">${esc(shownAlg(current))}</div>
         <div class="muted small">${ms != null ? `This: ${fmt(ms)} · ` : ''}Avg5: ${fmt(stats?.avg)} · Best: ${fmt(stats?.best)}</div>
         <div class="row">
           ${ms != null ? '<button class="button plain" id="drop">Delete time</button>' : ''}
@@ -505,6 +754,7 @@ function renderSession(set, params) {
       $pad.className = 'timer-pad running';
       $hint.textContent = 'Tap to stop';
       $result.hidden = true;
+      syncPeek();
       start = performance.now();
       raf = requestAnimationFrame(tick);
     } else if (timerState === 'holding') {
@@ -523,7 +773,13 @@ function renderSession(set, params) {
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
   $app.querySelector('#peek').addEventListener('click', () => {
-    if (timerState !== 'running') showResult(null);
+    if (timerState === 'running') return;
+    if ($result.hidden) {
+      showResult(null);
+    } else {
+      $result.hidden = true;
+      syncPeek();
+    }
   });
 
   cleanup = () => {

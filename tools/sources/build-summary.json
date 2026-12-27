@@ -15,16 +15,10 @@
     "BR": 169
   },
   "rotationlessPrimary": {
-    "FR": 41,
+    "FR": 38,
     "FL": 41,
-    "BL": 41,
-    "BR": 41
-  },
-  "noRotationNoWidePrimary": {
-    "FR": 41,
-    "FL": 41,
-    "BL": 41,
-    "BR": 41
+    "BL": 38,
+    "BR": 38
   },
   "emptySlots": [],
   "log": []

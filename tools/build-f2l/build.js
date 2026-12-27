@@ -107,7 +107,29 @@ function classify(text) {
   // from the reference state, U^auf reaches this alg's start state
   const full = hit.auf ? [...U[hit.auf], ...moves] : moves;
   const cleaned = mergeLeadingU(full);
-  return { slot, caseId: hit.case.id, moves: cleaned };
+  const display = withPrefix(text, hit.auf);
+  if (algToString(simplify(parseAlg(display))) !== algToString(cleaned)) {
+    log.push(`display mismatch: "${display}" vs "${algToString(cleaned)}"`);
+  }
+  return { slot, caseId: hit.case.id, moves: cleaned, display };
+}
+
+/**
+ * The source's own text (keeping its ( ) groupings) with a needed pre-turn of
+ * the top layer added. A plain leading U turn is merged rather than repeated.
+ */
+function withPrefix(text, auf) {
+  const clean = text.trim().replace(/\s+/g, ' ').replace(/2'/g, '2');
+  if (!auf) return clean;
+  const tokens = clean.split(' ');
+  const lead = /^U(2|')?$/.exec(tokens[0]);
+  if (lead) {
+    const n = (auf + (lead[1] === '2' ? 2 : lead[1] === "'" ? 3 : 1)) % 4;
+    tokens.shift();
+    if (n) tokens.unshift(['', 'U', 'U2', "U'"][n]);
+    return tokens.join(' ');
+  }
+  return `${['', 'U', 'U2', "U'"][auf]} ${clean}`;
 }
 
 // Merge only adjacent identical faces (keeps the written structure otherwise).
@@ -115,21 +137,23 @@ function mergeLeadingU(moves) {
   return simplify(moves);
 }
 
-function add(c, slot, moves, source, votes) {
-  const alg = algToString(moves);
+function add(c, slot, moves, source, votes, display) {
+  const key = algToString(moves); // normalized: used only to spot duplicates
   const list = c.algs[slot];
-  const existing = list.find((a) => a.alg === alg);
+  const existing = list.find((a) => a.key === key);
   if (existing) {
     if (!existing.sources.includes(source)) existing.sources.push(source);
     existing.votes = Math.max(existing.votes, votes);
+    // prefer a source that shows how the moves are grouped
+    if (!existing.alg.includes('(') && display.includes('(')) existing.alg = display;
     return;
   }
   list.push({
-    alg,
+    key,
+    alg: display,
     sources: [source],
     votes,
     rotations: moves.filter(isRotation).length,
-    wide: moves.filter((m) => 'du'.includes(m.f)).length, // d/u act like a rotation plus a U turn
     moves: countTurns(moves),
   });
 }
@@ -146,7 +170,7 @@ for (const c of scdb) {
       if (r.slot !== k || r.caseId !== c.id) {
         log.push(`SpeedCubeDB F2L ${c.id} ${k}: actually solves F2L ${r.caseId} ${r.slot}: ${a.alg}`);
       }
-      add(cases.find((x) => x.id === r.caseId), r.slot, r.moves, 'SpeedCubeDB', a.votes);
+      add(cases.find((x) => x.id === r.caseId), r.slot, r.moves, 'SpeedCubeDB', a.votes, r.display);
       scdbOk++;
     }
   }
@@ -165,7 +189,7 @@ for (let i = 0; i < candidates.length; i++) {
     if (r) i++;
   }
   if (r) {
-    add(cases.find((x) => x.id === r.caseId), r.slot, r.moves, 'CubeSkills', 0);
+    add(cases.find((x) => x.id === r.caseId), r.slot, r.moves, 'CubeSkills', 0, r.display);
     csOk++;
   } else {
     csFailed.push(`p${c.page} ${c.text}`);
@@ -177,15 +201,14 @@ let cjOk = 0;
 for (const a of CUBEJOURNEY_FR) {
   const r = classify(a);
   if (!r) { log.push(`Cube Journey: not an F2L alg: ${a}`); continue; }
-  add(cases.find((x) => x.id === r.caseId), r.slot, r.moves, 'Cube Journey', 0);
+  add(cases.find((x) => x.id === r.caseId), r.slot, r.moves, 'Cube Journey', 0, r.display);
   cjOk++;
 }
 
-// Sort: no rotations first, then no d/u moves, then community votes, then move count.
+// Sort: most community votes, then no rotations, then fewest moves.
 for (const c of cases) {
   for (const k of SLOT_IDS) {
-    c.algs[k].sort((a, b) => (a.rotations > 0) - (b.rotations > 0) || (a.wide > 0) - (b.wide > 0)
-      || b.votes - a.votes || a.moves - b.moves);
+    c.algs[k].sort((a, b) => b.votes - a.votes || (a.rotations > 0) - (b.rotations > 0) || a.moves - b.moves);
   }
 }
 
@@ -193,7 +216,8 @@ const out = cases.map((c) => ({
   id: c.id,
   group: c.group,
   setup: c.setup,
-  algs: c.algs,
+  // drop the internal duplicate key; `alg` is the source's text with its ( ) groupings
+  algs: Object.fromEntries(SLOT_IDS.map((k) => [k, c.algs[k].map(({ key, ...a }) => a)])),
 }));
 
 const summary = {
@@ -203,7 +227,6 @@ const summary = {
   cubejourney: cjOk,
   perSlot: Object.fromEntries(SLOT_IDS.map((k) => [k, out.reduce((n, c) => n + c.algs[k].length, 0)])),
   rotationlessPrimary: Object.fromEntries(SLOT_IDS.map((k) => [k, out.filter((c) => c.algs[k][0]?.rotations === 0).length])),
-  noRotationNoWidePrimary: Object.fromEntries(SLOT_IDS.map((k) => [k, out.filter((c) => !c.algs[k][0]?.rotations && !c.algs[k][0]?.wide).length])),
   emptySlots: out.flatMap((c) => SLOT_IDS.filter((k) => !c.algs[k].length).map((k) => `F2L ${c.id} ${k}`)),
   log,
 };

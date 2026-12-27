@@ -51,6 +51,13 @@ function quarter(v, a) {
   return fix([c[0] + a[0] * d, c[1] + a[1] * d, c[2] + a[2] * d]);
 }
 
+/** Axis (outward, clockwise looks like -90° about it) and layer test for a move letter. */
+export function moveLayer(f) {
+  const def = DEFS[f];
+  if (!def) throw new Error(`Unknown move ${f}`);
+  return { axis: def.a, contains: def.in };
+}
+
 export function solvedCube() {
   const out = [];
   for (let x = -1; x <= 1; x++) {

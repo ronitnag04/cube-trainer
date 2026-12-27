@@ -12,11 +12,21 @@ export const SETS = {
   pll: { id: 'pll', title: 'PLL', subtitle: '21 cases', groups: PLL_GROUP_ORDER },
 };
 
-/** Algorithm metadata shown in the UI. */
-function describe(alg, extra = {}) {
+/**
+ * Canonical form for comparing algorithms: ( ) groupings, spacing and
+ * "2'" vs "2" don't matter. Unparsable text is compared as written.
+ */
+export function normAlg(text) {
+  try { return algToString(parseAlg(text)); } catch { return String(text).trim(); }
+}
+export const sameAlg = (a, b) => a != null && b != null && normAlg(a) === normAlg(b);
+
+/** Algorithm metadata, shown when the alternates list is open. */
+export function describe(alg, extra = {}) {
   const moves = parseAlg(alg);
   return {
     alg,
+    moves: moves.filter((m) => !'xyz'.includes(m.f)).length,
     rotations: moves.filter((m) => 'xyz'.includes(m.f)).length,
     wide: moves.filter((m) => 'du'.includes(m.f)).length,
     sources: [],
@@ -33,7 +43,7 @@ function describe(alg, extra = {}) {
 function makeItem(set, c, angle) {
   const list = angle
     ? c.algs[angle].map((a) => describe(a.alg, { sources: a.sources, votes: a.votes }))
-    : (c.algs ?? [c.alg]).map((a, i) => describe(a, { sources: [i ? 'Alternative' : 'Standard'] }));
+    : (c.algs ?? [c.alg]).map((a) => describe(a, { sources: ['SpeedCubeDB'] }));
   return {
     key: angle ? `f2l:${c.id}:${angle}` : `${set}:${c.id}`,
     set,
@@ -84,7 +94,9 @@ const AUF = ['', 'U', 'U2', "U'"];
  * front. `auf` (0-3) adds a random pre-adjustment of the top layer.
  */
 export function scrambleFor(item, auf = 0) {
-  const moves = toFaceMoves(invertAlg(parseAlg(item.alg)));
+  // fold rotations out first (moves after a y are relative to the turned cube),
+  // then invert, so the scramble matches caseState exactly
+  const moves = invertAlg(toFaceMoves(parseAlg(item.alg)));
   const text = algToString(moves) + (AUF[auf] ? ` ${AUF[auf]}` : '');
   return algToString(toFaceMoves(parseAlg(text)));
 }

@@ -17,6 +17,14 @@ Write-Host "Serving $root at http://localhost:$Port/  (Ctrl+C to stop)"
 try {
   while ($listener.IsListening) {
     $ctx = $listener.GetContext()
+    # The test page posts its report here when it finishes (used by tools/run-tests.ps1).
+    if ($ctx.Request.HttpMethod -eq 'POST' -and $ctx.Request.Url.AbsolutePath -eq '/__test-result') {
+      $body = [IO.StreamReader]::new($ctx.Request.InputStream, [Text.Encoding]::UTF8).ReadToEnd()
+      [IO.File]::WriteAllText((Join-Path $root 'tests\last-run.txt'), $body, [Text.UTF8Encoding]::new($false))
+      $ctx.Response.StatusCode = 204
+      $ctx.Response.Close()
+      continue
+    }
     $rel = [Uri]::UnescapeDataString($ctx.Request.Url.AbsolutePath.TrimStart('/'))
     if ($rel -eq '' -or $rel.EndsWith('/')) { $rel += 'index.html' }
     $path = [IO.Path]::GetFullPath((Join-Path $root $rel))

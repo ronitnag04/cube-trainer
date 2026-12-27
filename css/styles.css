@@ -34,7 +34,12 @@ a { color: var(--accent); text-decoration: none; }
 
 /* ---- navigation ---- */
 .nav { height: 44px; display: flex; align-items: center; }
-.back { font-size: 17px; }
+.back { font-size: 17px; display: inline-flex; align-items: center; gap: 5px; }
+
+/* SF Symbols-style chevron */
+.chev-icon { display: inline-block; width: 8px; height: 13px; flex: none; vertical-align: middle; transition: transform 0.2s; }
+.back .chev-icon { width: 10px; height: 17px; }
+.row-chev { width: 8px; height: 13px; color: #5a5a5f; }
 .large-title { font-size: 34px; font-weight: 700; margin: 4px 0 14px; letter-spacing: -0.5px; }
 .section { font-size: 13px; font-weight: 600; text-transform: uppercase; color: var(--muted); margin: 24px 4px 8px; letter-spacing: 0.3px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; }
@@ -64,18 +69,102 @@ body.in-session .tabs { display: none; }
 .card { background: var(--card); border-radius: var(--radius); padding: 14px 16px; }
 .card + .card { margin-top: 10px; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-.chev { color: var(--muted); font-size: 22px; }
 
 .alg { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; word-spacing: 2px; }
 .alg.big { font-size: 18px; margin-top: 2px; }
 .alg-row + .alg-row { border-top: 0.5px solid var(--sep); margin-top: 10px; padding-top: 10px; }
-.alg-row.main .alg { color: var(--accent); }
-.alg-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
-.alg-meta .plain-link { margin-left: auto; padding: 0; }
-.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: var(--card-2); color: var(--muted); }
-.badge.good { background: rgba(48, 209, 88, 0.18); color: var(--green); }
-.badge.warn { background: rgba(255, 159, 10, 0.18); color: var(--orange); }
-.badge.on { background: var(--accent); color: #fff; margin-left: auto; }
+
+/* ---- case page: main algorithm + alternates ---- */
+.alg-card { padding: 0; overflow: hidden; }
+.main-alg {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: none; border: 0; color: var(--text); font: inherit; text-align: left; padding: 14px 16px; cursor: pointer;
+}
+.main-alg .more { flex: none; color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.main-alg .chev-icon { width: 8px; height: 12px; }
+.alts { border-top: 0.5px solid var(--sep); }
+.alts[hidden] { display: none; }
+.alt-row { border-bottom: 0.5px solid var(--sep); padding: 0 16px; }
+.alt-pick {
+  width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+  background: none; border: 0; color: var(--text); font: inherit; text-align: left; padding: 12px 0; cursor: pointer;
+}
+.alt-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.main-meta { display: flex; align-items: flex-start; gap: 10px; padding: 10px 16px 12px; border-bottom: 0.5px solid var(--sep); }
+.main-meta .alt-meta { flex: 1; }
+.meta { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 10px; background: var(--card-2); color: var(--muted); }
+.meta.good { background: rgba(48, 209, 88, 0.18); color: var(--green); }
+.meta.warn { background: rgba(255, 159, 10, 0.18); color: var(--orange); }
+.meta.src { background: none; padding: 2px 0; font-weight: 400; }
+.confirm { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 0 12px; }
+.confirm[hidden] { display: none; }
+.confirm .small { flex: 1 1 100%; color: var(--muted); }
+.confirm .button { padding: 8px 14px; }
+.alt-row [data-delete-mine] { display: block; padding: 0 0 12px; }
+.mine-form { padding: 12px 16px 6px; }
+/* ( ) groupings: indented sub-rows under each algorithm row */
+.main-block { border-bottom: 0.5px solid var(--sep); }
+.main-block .main-meta { border-bottom: 0; }
+.alt-head { display: flex; align-items: flex-start; gap: 6px; }
+.alt-head .alt-pick { flex: 1; }
+.grp-edit {
+  flex: none; width: 30px; height: 30px; margin-top: 8px; display: grid; place-items: center;
+  background: none; border: 0; border-radius: 8px; color: var(--muted); cursor: pointer;
+}
+.main-meta .grp-edit { margin-top: -4px; margin-right: -6px; }
+.grp-edit svg { width: 15px; height: 15px; }
+.grp-edit:active { background: var(--card-2); }
+.grp-sub { margin: 0 0 10px 14px; padding-left: 12px; border-left: 1.5px solid var(--sep); display: flex; flex-direction: column; gap: 4px; }
+.main-block .grp-sub { margin: 0 16px 12px 30px; }
+.grp-sub:empty, .grp-sub:not(:has(.grp-row)):has(.grp-form[hidden]) { display: none; }
+.grp-row { display: flex; align-items: center; gap: 4px; }
+.grp-opt {
+  flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: none; border: 0; border-radius: 8px; color: var(--muted);
+  font: inherit; font-size: 14px; text-align: left; padding: 5px 8px; cursor: pointer;
+}
+.grp-opt .alg { font-size: 14px; }
+.grp-opt.on { background: var(--card-2); color: var(--text); }
+.grp-check { flex: none; color: var(--accent); font-weight: 700; }
+.grp-del, .grp-del-space { flex: none; width: 26px; height: 26px; }
+.grp-del { background: none; border: 0; border-radius: 13px; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+.grp-del:active { background: var(--card-2); }
+.grp-form textarea { margin-top: 2px; font-size: 15px; }
+.grp-form .row { margin-top: 6px; }
+.grp-form .button { padding: 8px 14px; }
+.grp-form[hidden] { display: none; }
+.mine-form textarea { margin-top: 6px; }
+
+/* ---- notation ---- */
+.notation-text { margin: -2px 4px 10px; }
+.notation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.notation-card { background: var(--card); border-radius: var(--radius); padding: 10px; }
+.anim-box svg { width: 100%; display: block; }
+.notation-label { text-align: center; margin: 4px 0 6px; }
+.variant-pick { margin: 0; }
+.variant-pick > * { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; padding: 5px 2px; }
+
+/* solid action row above the tab bar */
+/* trapezoid tab sticking up from the tab bar */
+.action-bar {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: 11;
+  bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) - 1px);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 136px; padding: 14px 26px 9px; border: 0; background: none; isolation: isolate;
+  color: #fff; font: inherit; font-weight: 600; font-size: 15px; letter-spacing: 0.2px;
+  cursor: pointer; white-space: nowrap;
+}
+/* Slanted tab (Lea Verou's 3D-transform technique): the shape is a tilted
+   pseudo-element, scaled up so the text keeps room at the narrow top. */
+.action-bar::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--card); border: 1.5px solid var(--accent); border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  transform: scaleY(1.15) perspective(60px) rotateX(9deg); transform-origin: bottom;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.55);
+}
+/* nudge down so the chevron sits on the text's visual centre (cap height), not the line box */
+.action-bar .chev-icon { width: 7px; height: 11px; color: var(--accent); position: relative; top: 1px; }
 
 .button {
   appearance: none; border: 0; border-radius: 12px;
@@ -87,11 +176,6 @@ body.in-session .tabs { display: none; }
 .button.plain { background: transparent; padding-left: 4px; padding-right: 4px; }
 .button.block { display: block; width: 100%; margin-top: 20px; }
 .button:disabled { opacity: 0.4; }
-.button.floating {
-  position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(var(--tabs-h) + env(safe-area-inset-bottom) + 14px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6); z-index: 5;
-}
 .plain-link { appearance: none; background: none; border: 0; color: var(--accent); font: inherit; padding: 6px 0; cursor: pointer; }
 
 .segmented { display: flex; background: var(--card); border-radius: 10px; padding: 2px; margin: 8px 0; }
@@ -173,6 +257,7 @@ textarea {
   font: 600 22px/1.4 "SF Mono", ui-monospace, Menlo, Consolas, monospace; text-align: center;
   background: var(--card); border-radius: var(--radius); padding: 16px; word-spacing: 4px;
 }
+.scramble.loading { color: var(--muted); font-weight: 400; font-size: 17px; }
 .timer-pad {
   flex: 1; min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center;
   touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer;
