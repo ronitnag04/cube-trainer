@@ -31,7 +31,7 @@ const solved = solvedCube();
 const U = ['', 'U', 'U2', "U'"].map(parseAlg);
 const isRotation = (m) => 'xyz'.includes(m.f);
 
-// The state an algorithm solves, in the fixed white-bottom/green-front frame.
+// The state an algorithm solves, in the fixed white-bottom/blue-front frame.
 const stateFor = (moves) => applyAlg(solved, invertAlg(toFaceMoves(moves)));
 
 // Which slot is the only unsolved F2L slot (cross and the other three intact)?

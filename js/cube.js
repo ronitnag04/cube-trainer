@@ -4,8 +4,9 @@
 // a colour letter c (the face it started on) and the id of its cubie.
 
 export const COLORS = {
-  // Standard scheme held yellow up, green front: orange right, red left.
-  U: '#ffd500', D: '#ffffff', F: '#009b48', B: '#0046ad', R: '#ff5800', L: '#b71234',
+  // Standard scheme held yellow up, blue front: red right, orange left, green back.
+  // The front-right corner is yellow-blue-red.
+  U: '#ffd500', D: '#ffffff', F: '#0046ad', B: '#009b48', R: '#b71234', L: '#ff5800',
 };
 
 const NORMALS = {

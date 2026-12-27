@@ -176,7 +176,7 @@ function renderCase(item) {
     </div>
 
     <h2 class="section">Setup</h2>
-    <div class="card"><div class="muted small">From solved, white bottom, green front</div><div class="alg">${esc(scrambleFor(item))}</div></div>
+    <div class="card"><div class="muted small">From solved, white bottom, blue front</div><div class="alg">${esc(scrambleFor(item))}</div></div>
 
     <h2 class="section">Times</h2>
     <div class="card stats-row">
@@ -564,7 +564,7 @@ function renderSettings() {
       <a href="https://cubejourney.com/algorithms/f2l" target="_blank" rel="noopener">Cube Journey</a>,
       OLL/PLL algorithms from <a href="https://www.speedcubedb.com/" target="_blank" rel="noopener">SpeedCubeDB</a>,
       OLL names from the <a href="https://www.speedsolving.com/wiki/index.php/OLL" target="_blank" rel="noopener">Speedsolving wiki</a>.
-      Hold white on the bottom and green in front.</p></div>`);
+      Hold white on the bottom and blue in front.</p></div>`);
 
   $app.querySelector('#auf').addEventListener('change', (e) => { s.randomAuf = e.target.checked; store.save(); });
   $app.querySelector('#hold').addEventListener('change', (e) => { s.holdMs = Number(e.target.value); store.save(); });

@@ -68,7 +68,7 @@ const cache = new Map();
 
 /**
  * Cube state the case is shown in: the inverse of the main algorithm on a
- * solved cube, with rotations folded out so white stays down and green front.
+ * solved cube, with rotations folded out so white stays down and blue front.
  */
 export function caseState(item) {
   if (!cache.has(item.key)) {
@@ -80,7 +80,7 @@ export function caseState(item) {
 const AUF = ['', 'U', 'U2', "U'"];
 
 /**
- * Face-turn scramble that sets up the case on a cube held white down, green
+ * Face-turn scramble that sets up the case on a cube held white down, blue
  * front. `auf` (0-3) adds a random pre-adjustment of the top layer.
  */
 export function scrambleFor(item, auf = 0) {

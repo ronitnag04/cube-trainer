@@ -1,4 +1,4 @@
-// The four F2L slots, viewed with white on the bottom and green in front.
+// The four F2L slots, viewed with white on the bottom and blue in front.
 // Each slot has its own algorithm list in js/data/f2l.js (nothing is derived).
 export const ANGLES = [
   { id: 'FR', label: 'Front Right', corner: [1, -1, 1], edge: [1, 0, 1] },

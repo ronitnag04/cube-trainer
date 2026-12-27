@@ -6,7 +6,7 @@ import { caseState } from './cases.js';
 const GREY = '#48484d';
 const DARK = '#2c2c2e';
 
-// ---- F2L: 3D cube as held (white down, green front), seen from front-right --
+// ---- F2L: 3D cube as held (white down, blue front), seen from front-right --
 // The camera is turned 30° from straight-on toward the right face, so the
 // front shows more than the right, and tilted 25° down onto the top face.
 const TURN = (30 * Math.PI) / 180;
