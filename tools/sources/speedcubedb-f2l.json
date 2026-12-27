@@ -1,0 +1,3105 @@
+﻿[
+    {
+        "id":  1,
+        "group":  "Free Pairs",
+        "setup":  "F R\u0027 F\u0027 R",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U R U\u0027 R\u0027",
+                                     "votes":  146
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F R F\u0027",
+                                     "votes":  47
+                                 },
+                                 {
+                                     "alg":  "y\u0027 r\u0027 U\u0027 R U M\u0027",
+                                     "votes":  15
+                                 },
+                                 {
+                                     "alg":  "y U F\u0027 L F L2 U L",
+                                     "votes":  11
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "F\u0027 r U r\u0027",
+                                     "votes":  37
+                                 },
+                                 {
+                                     "alg":  "d R U\u0027 R\u0027",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "F\u0027 L F L\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U R U\u0027 R\u0027",
+                                     "votes":  6
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U L U\u0027 L\u0027",
+                                     "votes":  37
+                                 },
+                                 {
+                                     "alg":  "L\u0027 f U f\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U2 L U2 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 r U B\u0027 U\u0027 B r\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U f R\u0027 f\u0027",
+                                     "votes":  29
+                                 },
+                                 {
+                                     "alg":  "r\u0027 U\u0027 R U M\u0027",
+                                     "votes":  26
+                                 },
+                                 {
+                                     "alg":  "d L U\u0027 L\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 F\u0027 U\u0027 F R",
+                                     "votes":  5
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  2,
+        "group":  "Free Pairs",
+        "setup":  "R\u0027 F R F\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "F R\u0027 F\u0027 R",
+                                     "votes":  64
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U\u0027 R\u0027 U R",
+                                     "votes":  27
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F\u0027 U F",
+                                     "votes":  20
+                                 },
+                                 {
+                                     "alg":  "y U\u0027 L\u0027 U L",
+                                     "votes":  12
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L",
+                                     "votes":  30
+                                 },
+                                 {
+                                     "alg":  "L F\u0027 L\u0027 F",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "r U\u0027 r\u0027 F",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U r\u0027 U\u0027 F U F\u0027 r",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 f\u0027 L f",
+                                     "votes":  19
+                                 },
+                                 {
+                                     "alg":  "l U L\u0027 U\u0027 M\u0027",
+                                     "votes":  16
+                                 },
+                                 {
+                                     "alg":  "d\u0027 R\u0027 U R",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U\u0027 L\u0027 U L",
+                                     "votes":  4
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U R",
+                                     "votes":  24
+                                 },
+                                 {
+                                     "alg":  "R f\u0027 U\u0027 f",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U2 R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 F\u0027 U F U\u0027 R",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  3,
+        "group":  "Free Pairs",
+        "setup":  "F\u0027 U F",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "F\u0027 U\u0027 F",
+                                     "votes":  49
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R\u0027 U\u0027 R",
+                                     "votes":  29
+                                 },
+                                 {
+                                     "alg":  "y L\u0027 U\u0027 L",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "S U R U\u0027 R\u0027 S\u0027",
+                                     "votes":  7
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L",
+                                     "votes":  30
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 F R U R\u0027 F\u0027 R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y\u0027 S U R U\u0027 R\u0027 S\u0027",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U S\u0027 F U\u0027 F\u0027 U S",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "f\u0027 L\u0027 f",
+                                     "votes":  19
+                                 },
+                                 {
+                                     "alg":  "y R\u0027 U\u0027 R",
+                                     "votes":  18
+                                 },
+                                 {
+                                     "alg":  "f\u0027 r\u0027 U z",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U B\u0027 U\u0027 B R\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R",
+                                     "votes":  23
+                                 },
+                                 {
+                                     "alg":  "U2 r\u0027 R\u0027 F R F\u0027 r",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U S f R\u0027 f\u0027 U S\u0027",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U f2 F\u0027 R\u0027 f\u0027 U S\u0027",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  4,
+        "group":  "Free Pairs",
+        "setup":  "R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U R\u0027",
+                                     "votes":  61
+                                 },
+                                 {
+                                     "alg":  "y\u0027 f R f\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "y F U F\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "y2 L U L\u0027",
+                                     "votes":  3
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "F U F\u0027",
+                                     "votes":  16
+                                 },
+                                 {
+                                     "alg":  "y L U L\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "S\u0027 L F\u0027 L\u0027 f",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 M L\u0027 U L U\u0027 M\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U L\u0027",
+                                     "votes":  21
+                                 },
+                                 {
+                                     "alg":  "r B r\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U f R U R\u0027 U2 f\u0027 r x\u0027",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "y2 R U R\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "f R f\u0027",
+                                     "votes":  21
+                                 },
+                                 {
+                                     "alg":  "y\u0027 L U L\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "y R U R\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U\u0027 r R2 U R U\u0027 M",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  5,
+        "group":  "Disconnected Pairs",
+        "setup":  "R U R\u0027 U2\u0027 R U\u0027 R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  72
+                                 },
+                                 {
+                                     "alg":  "F2 L\u0027 U\u0027 L U F2",
+                                     "votes":  20
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U R\u0027 U\u0027 R U2 R\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U R\u0027 U R\u0027 F R F\u0027",
+                                     "votes":  5
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U R\u0027 F r U\u0027 r\u0027 F\u0027 R",
+                                     "votes":  33
+                                 },
+                                 {
+                                     "alg":  "U2 F R U R\u0027 U2 F\u0027",
+                                     "votes":  18
+                                 },
+                                 {
+                                     "alg":  "U l\u0027 U L U\u0027 L\u0027 U\u0027 l",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U\u0027 R U R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  3
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 L U L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U L\u0027 U\u0027 L U2 L\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "y2 U\u0027 R U R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U y\u0027 l\u0027 U L U\u0027 L\u0027 U\u0027 l",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U\u0027 R\u0027 F R U R\u0027 U\u0027 F\u0027 R",
+                                     "votes":  19
+                                 },
+                                 {
+                                     "alg":  "R2 F\u0027 U\u0027 F U R2",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U r\u0027 U R U\u0027 R\u0027 U\u0027 r",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "d\u0027 R U R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  3
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  6,
+        "group":  "Disconnected Pairs",
+        "setup":  "F\u0027 U\u0027 F U2\u0027 F\u0027 U F U\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 r U\u0027 R\u0027 U R U r\u0027",
+                                     "votes":  53
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U R\u0027 U\u0027 R U2 R\u0027 U R",
+                                     "votes":  27
+                                 },
+                                 {
+                                     "alg":  "d R\u0027 U\u0027 R U2 R\u0027 U R",
+                                     "votes":  14
+                                 },
+                                 {
+                                     "alg":  "y U L\u0027 U\u0027 L U2 L\u0027 U L",
+                                     "votes":  7
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U\u0027 L U2 L\u0027 U L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "F2 R U R\u0027 U\u0027 F2",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F2 R U R\u0027 U\u0027 F2 U R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U\u0027 L U L\u0027 U2 L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U r U\u0027 r\u0027 U\u0027 L U F L\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "y U R\u0027 U\u0027 R U R\u0027 U2 R",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U\u0027 l U\u0027 L\u0027 U L U l\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U L F\u0027 L\u0027 U\u0027 L U F L\u0027",
+                                     "votes":  3
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U\u0027 R U2 R\u0027 U R",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U\u0027 R U R\u0027 U2 R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 F\u0027 U\u0027 F U2 R",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "y2 U L\u0027 U\u0027 L U2 L\u0027 U L",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  7,
+        "group":  "Disconnected Pairs",
+        "setup":  "R U R\u0027 U2\u0027 R U2\u0027 R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U2 R\u0027 U\u0027 R U2 R\u0027",
+                                     "votes":  37
+                                 },
+                                 {
+                                     "alg":  "M\u0027 U\u0027 M U2 r U\u0027 r\u0027",
+                                     "votes":  29
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U2 R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U2 R\u0027 U R\u0027 F R F\u0027",
+                                     "votes":  5
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "F U R U2 R\u0027 U F\u0027",
+                                     "votes":  20
+                                 },
+                                 {
+                                     "alg":  "d\u0027 L U2 L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F U2 R U\u0027 R\u0027 U F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "l U2 L2 U\u0027 L2 U\u0027 l\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 L U2 L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U2 L\u0027 U\u0027 L U2 L\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "M U\u0027 M\u0027 U2 l U\u0027 l\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "r U2 R2 U\u0027 R2 U\u0027 r\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "F R U R2 U\u0027 R F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U\u0027 L U2 L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y U\u0027 R U2 R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  8,
+        "group":  "Disconnected Pairs",
+        "setup":  "r\u0027 U\u0027 R2 U\u0027 R2\u0027 U2\u0027 r",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "r\u0027 U2 R2 U R2 U r",
+                                     "votes":  40
+                                 },
+                                 {
+                                     "alg":  "d R\u0027 U2 R U R\u0027 U2 R",
+                                     "votes":  34
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U R\u0027 U2 R U2 R\u0027 U R",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "y U L\u0027 U2 L U2 L\u0027 U L",
+                                     "votes":  11
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U2 L U L\u0027 U2 L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U r\u0027 F2 r U2 r\u0027 F r",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U2 R U R\u0027 U R U2 L\u0027 U L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U2 L U\u0027 L F\u0027 L\u0027 F",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "l\u0027 U2 L2 U L2 U l",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "d L\u0027 U2 L U2 L\u0027 U L",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y U R\u0027 U2 R U R\u0027 U2 R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "F\u0027 L\u0027 U\u0027 L2 U L\u0027 F",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U2 R U R\u0027 U2 R",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U2 R U2 R\u0027 U R",
+                                     "votes":  2
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  9,
+        "group":  "Disconnected Pairs",
+        "setup":  "F\u0027 U F U\u0027 R U R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U\u0027 R\u0027 U F\u0027 U\u0027 F",
+                                     "votes":  40
+                                 },
+                                 {
+                                     "alg":  "F R U R\u0027 U\u0027 F\u0027 R U\u0027 R\u0027",
+                                     "votes":  18
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U\u0027 R\u0027 d R\u0027 U\u0027 R",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "d R\u0027 U\u0027 R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  8
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U\u0027 L U\u0027 L\u0027 U\u0027 L",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "F2 U R U\u0027 R\u0027 F2",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F U\u0027 F\u0027 U L\u0027 U\u0027 L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U\u0027 L\u0027 U\u0027 L U2 L\u0027 U L",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "y U R\u0027 U\u0027 R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U\u0027 L\u0027 U f\u0027 L\u0027 f",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "d L\u0027 U\u0027 L U\u0027 L\u0027 U\u0027 L",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y U2 R\u0027 U R U R\u0027 U\u0027 R",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U\u0027 R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U\u0027 R\u0027 U\u0027 R U2 R\u0027 U R",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U R U R\u0027 U\u0027 R",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U2 r U R\u0027 U R\u0027 U\u0027 R2 U\u0027 r\u0027",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  10,
+        "group":  "Disconnected Pairs",
+        "setup":  "R U\u0027 R\u0027 U\u0027 R U\u0027 R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U R\u0027 U R U R\u0027",
+                                     "votes":  40
+                                 },
+                                 {
+                                     "alg":  "U2 R U\u0027 R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  16
+                                 },
+                                 {
+                                     "alg":  "d R\u0027 U R d\u0027 R U R\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U R\u0027 U R U\u0027 f R f\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U L U\u0027 F U F\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "F U\u0027 R U R\u0027 U2 F\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "d\u0027 L U L\u0027 U L U L\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U\u0027 R U R\u0027 U R U R\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 L U L\u0027 U L U L\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "U2 L U\u0027 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U L U L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "y2 U\u0027 R U R\u0027 U R U R\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U R U\u0027 f R f\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "R2 U\u0027 F\u0027 U F R2",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y U\u0027 R U R\u0027 U R U R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "d\u0027 R U R\u0027 U R U R\u0027",
+                                     "votes":  2
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  11,
+        "group":  "Connected Pairs",
+        "setup":  "F\u0027 U F U\u0027 R U2\u0027 R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U2 R\u0027 U F\u0027 U\u0027 F",
+                                     "votes":  46
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R U2 R2 U\u0027 R2 U\u0027 R\u0027",
+                                     "votes":  39
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U2 R\u0027 d R\u0027 U\u0027 R",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "F\u0027 U L\u0027 U2 L U2 F",
+                                     "votes":  10
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U L U\u0027 L\u0027 U L U2 L\u0027 U L",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "L U2 L2 U\u0027 L2 U\u0027 L\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "F U R U\u0027 R\u0027 U R U\u0027 R\u0027 U F\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F U2 F\u0027 U r\u0027 F\u0027 r",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 L U2 L\u0027 U f\u0027 L\u0027 f",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U2 L\u0027 d L\u0027 U\u0027 L",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "L U2 L\u0027 U\u0027 l U\u0027 l\u0027 U2 l U l\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y R U2 R2 U\u0027 R2 U\u0027 R\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R U2 R2 U\u0027 R2 U\u0027 R\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U\u0027 R\u0027 U R U2 R\u0027 U R",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U\u0027 R\u0027 U R U R\u0027 U2 R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "d\u0027 R U2 R\u0027 U F\u0027 U\u0027 F",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  12,
+        "group":  "Connected Pairs",
+        "setup":  "R U R\u0027 U2\u0027 R U R\u0027 U\u0027 R U R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U R U\u0027 R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  38
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U2 R2 U R2 U R",
+                                     "votes":  28
+                                 },
+                                 {
+                                     "alg":  "U F\u0027 U2 F U\u0027 R U R\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U R U\u0027 R\u0027 U\u0027 R U R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  5
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U2 L U\u0027 F U F\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U2 L d\u0027 L U L\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U2 L U l\u0027 U l U2 l\u0027 U\u0027 l",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R\u0027 U2 R2 U R2 U R",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L\u0027 U2 L2 U L2 U L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "d L\u0027 U2 L U\u0027 F U F\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U2 R U2 L U L\u0027 U2 R\u0027 U R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U L U\u0027 L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U2 R U\u0027 f R f\u0027",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "f R\u0027 U R2 U\u0027 R2 f\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U2 R M U2 R\u0027 U R U M\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U2 R d\u0027 R U R\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  13,
+        "group":  "Connected Pairs",
+        "setup":  "r U2\u0027 R\u0027 U R U\u0027 R\u0027 U M",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "y\u0027 U R\u0027 U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  43
+                                 },
+                                 {
+                                     "alg":  "M\u0027 U\u0027 R U R\u0027 U2 R U\u0027 r\u0027",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "d R\u0027 U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  14
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U R\u0027 F R F\u0027 R U\u0027 R\u0027",
+                                     "votes":  13
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U L U\u0027 L\u0027 U\u0027 L",
+                                     "votes":  18
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R U\u0027 R\u0027 U2 R U\u0027 R\u0027 U F\u0027 U F",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U L U\u0027 L\u0027 U L U L\u0027 U L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U L F\u0027 L2 U\u0027 L U L F L\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "d L\u0027 U L U\u0027 L\u0027 U\u0027 L",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "y U R\u0027 U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U f\u0027 L f U\u0027 f\u0027 L\u0027 f",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U L U\u0027 L F\u0027 L2 U\u0027 L U F U L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  18
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U R U\u0027 R\u0027 U R U R\u0027 U R",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  14,
+        "group":  "Connected Pairs",
+        "setup":  "R U\u0027 R\u0027 U\u0027 R U R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U\u0027 R\u0027 U R U R\u0027",
+                                     "votes":  50
+                                 },
+                                 {
+                                     "alg":  "R U2 R\u0027 U2 R U R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R2 D R\u0027 U R D\u0027 R2",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U2 R2 U R\u0027 U R U2 R2",
+                                     "votes":  1
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "d\u0027 L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "y U\u0027 L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U\u0027 R U\u0027 R\u0027 U R U R\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "M\u0027 U L\u0027 U\u0027 L U2 L\u0027 U l",
+                                     "votes":  4
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  14
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U\u0027 L\u0027 U L U\u0027 L\u0027 U\u0027 L U\u0027 L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "y U\u0027 R U\u0027 R\u0027 U R U R\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "d\u0027 R U\u0027 R\u0027 U R U R\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U\u0027 f R\u0027 f\u0027 U f R f\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U\u0027 L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  2
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  15,
+        "group":  "Connected Pairs",
+        "setup":  "R U R\u0027 U\u0027 R U R\u0027 U2\u0027 R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U R\u0027 U2 R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  44
+                                 },
+                                 {
+                                     "alg":  "M U r U\u0027 r\u0027 U\u0027 M\u0027",
+                                     "votes":  43
+                                 },
+                                 {
+                                     "alg":  "R\u0027 D\u0027 R U\u0027 R\u0027 D R U R U\u0027 R\u0027",
+                                     "votes":  38
+                                 },
+                                 {
+                                     "alg":  "F\u0027 U F U2 R U R\u0027",
+                                     "votes":  22
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "F U2 R U R\u0027 U F\u0027",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U2 F U F\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U2 y L U L\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 l U\u0027 l\u0027 U l U l\u0027 U L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U L\u0027 U2 L U\u0027 L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "M\u0027 U l U\u0027 l\u0027 U\u0027 M",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "f\u0027 L f U2 L U L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "L U2 L\u0027 U L U L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  5
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U R U2 f R f\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "R2 F R F\u0027 R U R\u0027 U2 R",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U\u0027 d\u0027 R U R\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "R2 F R F\u0027 R U2 R\u0027 U R",
+                                     "votes":  2
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  16,
+        "group":  "Connected Pairs",
+        "setup":  "F\u0027 U F U2\u0027 R U R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U2 F\u0027 U\u0027 F",
+                                     "votes":  36
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U2 y\u0027 R\u0027 U\u0027 R",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "U M\u0027 U R U\u0027 r\u0027 U\u0027 R U R\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U d R\u0027 U\u0027 R",
+                                     "votes":  4
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "F U\u0027 R U\u0027 R\u0027 U2 F\u0027",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U2 L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U2 L U\u0027 L\u0027 U\u0027 L U\u0027 L\u0027 U L",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "M U\u0027 l\u0027 U l U M\u0027",
+                                     "votes":  3
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U2 f\u0027 L\u0027 f",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "L2 F\u0027 L\u0027 F L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 y U2 R\u0027 U\u0027 R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U\u0027 d\u0027 R\u0027 U\u0027 R",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U2 R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "M\u0027 U\u0027 r\u0027 U r U M",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U\u0027 R U R D R\u0027 U\u0027 R D\u0027 R\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "F R\u0027 F\u0027 R U2 R\u0027 U\u0027 R2 U\u0027 R\u0027",
+                                     "votes":  3
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  17,
+        "group":  "Connected Pairs",
+        "setup":  "R U\u0027 R\u0027 U R U2\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U2 R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  45
+                                 },
+                                 {
+                                     "alg":  "y2 L U2 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 R U2 R\u0027 U2 R U R\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "y L F\u0027 L\u0027 F L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  0
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L F\u0027 L\u0027 F L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "y L U2 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U2 L U2 l\u0027 U L U\u0027 L\u0027 U\u0027 l",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R U2 R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U2 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "L U L\u0027 U\u0027 L U2 L\u0027 U2 L U L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U2 F R U R\u0027 U\u0027 F\u0027 R",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "y\u0027 L U2 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "y R U2 R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "l U\u0027 R\u0027 U l\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  18,
+        "group":  "Connected Pairs",
+        "setup":  "R U R\u0027 U\u0027 R U R\u0027 F R\u0027 F\u0027 R",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "y\u0027 R\u0027 U2 R U R\u0027 U\u0027 R",
+                                     "votes":  27
+                                 },
+                                 {
+                                     "alg":  "y L\u0027 U2 L U L\u0027 U\u0027 L",
+                                     "votes":  14
+                                 },
+                                 {
+                                     "alg":  "F\u0027 U2 F U F\u0027 U\u0027 F",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F R F\u0027 R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  4
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U2 L U L\u0027 U\u0027 L",
+                                     "votes":  8
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "y R\u0027 U2 R U R\u0027 U\u0027 R",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "U F U R U\u0027 R\u0027 F\u0027 L U L\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "L U2 F\u0027 L\u0027 U\u0027 L U F L\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "L U2 L\u0027 U2 l U\u0027 L\u0027 U L U l\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U2 R U R\u0027 U\u0027 R",
+                                     "votes":  6
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  19,
+        "group":  "Disconnected Pairs",
+        "setup":  "R U R\u0027 U\u0027 R U2\u0027 R\u0027 U\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U R U2 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  37
+                                 },
+                                 {
+                                     "alg":  "U R U2 R2 F R F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "d f R2 f\u0027 U f R\u0027 f\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U R U\u0027 R\u0027 U R U R\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U L2 F\u0027 L\u0027 F L\u0027 U L",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "d R U2 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U R U2 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y U L U2 L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U L U2 L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "y U R U2 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 F\u0027 U2 F R U R\u0027 U\u0027 R",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U2 f R2 U R2 U\u0027 R f\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U2 F\u0027 U\u0027 F R\u0027 U\u0027 R S R S\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  20,
+        "group":  "Disconnected Pairs",
+        "setup":  "R U R\u0027 F R\u0027 F\u0027 R2\u0027 U R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "y\u0027 U\u0027 R\u0027 U2 R U\u0027 R\u0027 U R",
+                                     "votes":  32
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U\u0027 R2 F R F\u0027 R U\u0027 R\u0027",
+                                     "votes":  21
+                                 },
+                                 {
+                                     "alg":  "y U\u0027 L\u0027 U2 L U\u0027 L\u0027 U L",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F\u0027 U2 F U\u0027 F\u0027 U F",
+                                     "votes":  5
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U2 L U\u0027 L\u0027 U L",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U2 L2 F\u0027 L\u0027 F",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U\u0027 L\u0027 U L U\u0027 L\u0027 U\u0027 L",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "y U\u0027 R\u0027 U2 R U\u0027 R\u0027 U R",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L F U2 F\u0027 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "d\u0027 R\u0027 U2 R U\u0027 R\u0027 U R",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U L\u0027 U l U\u0027 l\u0027 U2 l U l\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U2 R U\u0027 R\u0027 U R",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U\u0027 R\u0027 U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  21,
+        "group":  "Disconnected Pairs",
+        "setup":  "R U\u0027 R\u0027 U2\u0027 R U R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U2 R U R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  27
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U2 R U R\u0027",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "R B U2 B\u0027 R\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "y\u0027 f R\u0027 f\u0027 U2 f R f\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "F R U2 R\u0027 F\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "l\u0027 U l U2 l\u0027 U\u0027 l",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "y U2 L U L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y L U\u0027 L\u0027 U2 L U L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U2 L U L\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U2 L U L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "l U\u0027 L\u0027 U2 L U l\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L F U2 F\u0027 L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "r\u0027 U r U2 r\u0027 U\u0027 r",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U2 L U L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U\u0027 R S R f\u0027 U\u0027 F",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U f U R U\u0027 R f\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  22,
+        "group":  "Disconnected Pairs",
+        "setup":  "F\u0027 L\u0027 U2\u0027 L F",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "r U\u0027 r\u0027 U2 r U r\u0027",
+                                     "votes":  30
+                                 },
+                                 {
+                                     "alg":  "F\u0027 L\u0027 U2 L F",
+                                     "votes":  22
+                                 },
+                                 {
+                                     "alg":  "y\u0027 U2 R\u0027 U\u0027 R U\u0027 R\u0027 U R",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "y U2 L\u0027 U\u0027 L U\u0027 L\u0027 U L",
+                                     "votes":  5
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U L U2 L\u0027 U\u0027 L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U2 L\u0027 U\u0027 L U\u0027 L\u0027 U L",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "r\u0027 U\u0027 F2 U r",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L U2 L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "l U\u0027 l\u0027 U2 l U l\u0027",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "f\u0027 U\u0027 L2 U f",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y R\u0027 U R U2 R\u0027 U\u0027 R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "y U2 R\u0027 U\u0027 R U\u0027 R\u0027 U R",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U R U2 R\u0027 U\u0027 R",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U\u0027 R U\u0027 R\u0027 U R",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F\u0027 U2 F R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U R U2 R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  23,
+        "group":  "Connected Pairs",
+        "setup":  "R U\u0027 R\u0027 U R U\u0027 R\u0027 U2\u0027 R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U R U\u0027 R\u0027 U\u0027 R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  33
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U2 R U R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "U2 R2 U2 R\u0027 U\u0027 R U\u0027 R2",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R2 D\u0027 R U2 R\u0027 D R",
+                                     "votes":  8
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "F\u0027 U\u0027 L\u0027 U L F L\u0027 U L",
+                                     "votes":  14
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U\u0027 L2 F\u0027 L\u0027 F L\u0027 U L",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "F U\u0027 R U R\u0027 U R U2 R\u0027 F\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F R U\u0027 R\u0027 F\u0027 L\u0027 U\u0027 L",
+                                     "votes":  4
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U L U\u0027 L\u0027 U\u0027 L U\u0027 L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "L U L\u0027 U2 L U L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U\u0027 L\u0027 U2 L2 U2 L\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U2 L2 U2 L\u0027 U\u0027 L U\u0027 L2",
+                                     "votes":  3
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 F R\u0027 F\u0027 R2 U\u0027 R\u0027 U R",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "U2 l\u0027 U\u0027 L U\u0027 L\u0027 U2 B\u0027 l",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F\u0027 U\u0027 F U2 R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U\u0027 F\u0027 U F R U\u0027 R\u0027 U R",
+                                     "votes":  3
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  24,
+        "group":  "Connected Pairs",
+        "setup":  "R U R\u0027 F R U R\u0027 U\u0027 F\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "F U R U\u0027 R\u0027 F\u0027 R U\u0027 R\u0027",
+                                     "votes":  37
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U R2 F R F\u0027 R U\u0027 R\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R\u0027 U\u0027 R U2 R\u0027 U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U F\u0027 L\u0027 U L F R U R\u0027",
+                                     "votes":  4
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L U L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F\u0027 r U r\u0027 U\u0027 L\u0027 U\u0027 L",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U L\u0027 U\u0027 L U2 L\u0027 U\u0027 L",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "F U\u0027 R U2 R\u0027 U R U2 R\u0027 F\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U2 r U R\u0027 U R U2 B r\u0027",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L F\u0027 L F L2 U L U\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U2 F U R U\u0027 R\u0027 F\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "y U\u0027 R\u0027 U R U R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U2 R\u0027 U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "U2 R2 U2 R U R\u0027 U R2",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U R U R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U R U2 R2 U2 R",
+                                     "votes":  3
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  25,
+        "group":  "Corner In Slot",
+        "setup":  "F\u0027 R U R\u0027 U\u0027 R\u0027 F R",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R\u0027 F R F\u0027 R U R\u0027",
+                                     "votes":  35
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F\u0027 R U R U\u0027 R\u0027 F",
+                                     "votes":  14
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F\u0027 U F U R U\u0027 R\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "l\u0027 U\u0027 l U l F\u0027 l\u0027 F",
+                                     "votes":  4
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L F\u0027 r U r\u0027",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L d R U\u0027 R\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L F\u0027 L F L\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L y U L U\u0027 L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U\u0027 L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "R D\u0027 R\u0027 U\u0027 R D R\u0027 L U L\u0027",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "U\u0027 f\u0027 L\u0027 f U L U L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L\u0027 U\u0027 L\u0027 U L U L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U M U\u0027 R U M\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "R\u0027 S\u0027 R U\u0027 R\u0027 S R",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U R r\u0027 U\u0027 R U M\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "d\u0027 R\u0027 F R F\u0027 R U R\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  26,
+        "group":  "Corner In Slot",
+        "setup":  "F\u0027 U\u0027 F U R U R\u0027 U\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U R U\u0027 R\u0027 F R\u0027 F\u0027 R",
+                                     "votes":  24
+                                 },
+                                 {
+                                     "alg":  "R S\u0027 R\u0027 U R S R\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "U R U R\u0027 U\u0027 y L\u0027 U\u0027 L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U R U\u0027 R\u0027 U\u0027 F\u0027 U F",
+                                     "votes":  4
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "r U r\u0027 U\u0027 r\u0027 F r F\u0027",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "U L F\u0027 L\u0027 F L\u0027 U\u0027 L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U F L\u0027 U\u0027 L U L F\u0027 L\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U F r\u0027 F\u0027 r U r U\u0027 r\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L S L\u0027 U L S\u0027 L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "F R2 u R u\u0027 R2 F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R u R\u0027 U R U\u0027 u\u0027 R\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "R E\u0027 R\u0027 U R E R\u0027",
+                                     "votes":  3
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U f R f\u0027 U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U R\u0027 U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "R U R U R U\u0027 R\u0027 U\u0027 R\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R S2 R\u0027 U\u0027 R S2 R\u0027",
+                                     "votes":  3
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  27,
+        "group":  "Corner In Slot",
+        "setup":  "R U R\u0027 U\u0027 R U R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  33
+                                 },
+                                 {
+                                     "alg":  "F\u0027 U\u0027 F U2 R U\u0027 R\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y\u0027 f R\u0027 f\u0027 U f R\u0027 f\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "y\u0027 f R\u0027 f\u0027 r\u0027 U\u0027 R U M\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U F\u0027 r U r\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U F\u0027 L F L\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F R U2 R\u0027 U F\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  9
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U2 R\u0027 F R F\u0027 R",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U r\u0027 U\u0027 R U M\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "y R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U f\u0027 U f R\u0027",
+                                     "votes":  2
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  28,
+        "group":  "Corner In Slot",
+        "setup":  "R\u0027 F R F\u0027 U R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 F R\u0027 F\u0027 R",
+                                     "votes":  24
+                                 },
+                                 {
+                                     "alg":  "y L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "F\u0027 U F U\u0027 F\u0027 U F",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  4
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L2 F\u0027 L\u0027 F",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U2 L F\u0027 L\u0027 F L\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "y R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L U L\u0027 U\u0027 l U L\u0027 U\u0027 M\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L U2 L\u0027 U f\u0027 L f",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  8
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  29,
+        "group":  "Corner In Slot",
+        "setup":  "F R\u0027 F\u0027 R F R\u0027 F\u0027 R",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R\u0027 F R F\u0027 U R U\u0027 R\u0027",
+                                     "votes":  22
+                                 },
+                                 {
+                                     "alg":  "y L\u0027 U\u0027 L U L\u0027 U\u0027 L",
+                                     "votes":  16
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R\u0027 U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  16
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F R F\u0027 R\u0027 F R F\u0027",
+                                     "votes":  7
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U L\u0027 U\u0027 L",
+                                     "votes":  12
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U2 L U2 L\u0027 U\u0027 L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U F\u0027 L F L2 U\u0027 L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "F\u0027 L F L\u0027 F\u0027 L F L\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "y R\u0027 U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U2 L U\u0027 L\u0027 f\u0027 L\u0027 f",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "f\u0027 L\u0027 f U f\u0027 L\u0027 f",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "x\u0027 U\u0027 F\u0027 U F U\u0027 F\u0027 U x",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  11
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U2 R U2 R\u0027 U\u0027 R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U f\u0027 U f R2 U\u0027 R",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  30,
+        "group":  "Corner In Slot",
+        "setup":  "R U\u0027 R\u0027 U R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  34
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U2 R\u0027 U2 R U R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F R\u0027 F\u0027 R2 U R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U2 F\u0027 U F R U R\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L F\u0027 L\u0027 F U\u0027 L\u0027 U L",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "y\u0027 R U R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F U\u0027 R U2 R\u0027 F\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y L U L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U2 L\u0027 U2 L U L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "y\u0027 L U L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "f R f\u0027 U\u0027 f R f\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U R f R f\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "y R U R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  31,
+        "group":  "Edge In Slot",
+        "setup":  "R U R\u0027 F R\u0027 F\u0027 R U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R\u0027 F R F\u0027 R U\u0027 R\u0027",
+                                     "votes":  29
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U y\u0027 R\u0027 U R",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "F\u0027 U F R U2 R\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U y L\u0027 U L",
+                                     "votes":  5
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L F\u0027 L\u0027 F L\u0027 U L",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U\u0027 y L U\u0027 L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L F U2 F\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F\u0027 L F L\u0027 F U\u0027 F\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U\u0027 L F\u0027 L\u0027 F L\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "f\u0027 L f U\u0027 L U\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "B\u0027 U B L U2 L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L U2 L\u0027 U\u0027 l U L\u0027 U\u0027 M\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U R\u0027 F R F\u0027 R",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R f R2 f\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R y R U2 R\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "f R\u0027 f\u0027 U R\u0027 U R",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  32,
+        "group":  "Edge In Slot",
+        "setup":  "R U\u0027 R\u0027 U R U\u0027 R\u0027 U R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U R U\u0027 R\u0027 U R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  39
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 R U R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  25
+                                 },
+                                 {
+                                     "alg":  "R2 U R2 U R2 U2 R2",
+                                     "votes":  21
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F R\u0027 F\u0027 R U\u0027 R U R\u0027",
+                                     "votes":  10
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U L U\u0027 L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  16
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U L U\u0027 L\u0027 U2 L U L\u0027 U\u0027 L",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U2 F U\u0027 R U R\u0027 U F\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U L\u0027 U\u0027 L U L\u0027 U\u0027 L",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U L\u0027 U\u0027 L U L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  15
+                                 },
+                                 {
+                                     "alg":  "U L U\u0027 L\u0027 U L U\u0027 L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "L2 U L2 U L2 U2 L2",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U\u0027 L\u0027 U L U2 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U R U\u0027 R\u0027 U R U\u0027 R\u0027 U R",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U R\u0027 U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "U2 f R\u0027 U R U\u0027 R f\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "R2 U\u0027 R2 U\u0027 R2 U2 R2",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  33,
+        "group":  "Edge In Slot",
+        "setup":  "R U R\u0027 U2\u0027 R U R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U\u0027 R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  32
+                                 },
+                                 {
+                                     "alg":  "y R\u0027 D R U\u0027 R\u0027 D\u0027 R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 R U\u0027 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U\u0027 R\u0027 U\u0027 R U2 R\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "R\u0027 D R U\u0027 R\u0027 D\u0027 R",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U2 L U\u0027 L\u0027 U\u0027 L",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L D L\u0027 U L D\u0027 L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L\u0027 U\u0027 L U2 L\u0027 U\u0027 L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 L U\u0027 L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U\u0027 L\u0027 U\u0027 L U2 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "D\u0027 R D R\u0027 U R D\u0027 R\u0027 D",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U\u0027 R D R\u0027 U R D\u0027 R\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U2 R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R\u0027 U\u0027 R U2 R\u0027 U\u0027 R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U R D R\u0027 U\u0027 R D\u0027 R\u0027",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  34,
+        "group":  "Edge In Slot",
+        "setup":  "R U\u0027 R\u0027 U2\u0027 R U\u0027 R\u0027 U\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U R U R\u0027 U2 R U R\u0027",
+                                     "votes":  29
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U2 R\u0027 U R U R\u0027",
+                                     "votes":  20
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 D\u0027 R U\u0027 R\u0027 D R",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "y U L\u0027 U L U2 L\u0027 U L",
+                                     "votes":  7
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U L U2 L\u0027 U L",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U L U L\u0027 U2 L",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U L\u0027 U L U\u0027 L\u0027 U L",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U L U L\u0027 U2 L U L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 D\u0027 L U\u0027 L\u0027 D L",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 L U2 L\u0027 U L U L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U2 R D\u0027 R\u0027 U\u0027 R D R\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U R U R\u0027 U2 R",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "U f R2 U R2 U\u0027 f\u0027",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U R2 F R F\u0027 R U\u0027 R\u0027 U R",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U R U2 R\u0027 U R",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  35,
+        "group":  "Edge In Slot",
+        "setup":  "F\u0027 U F U\u0027 R U\u0027 R\u0027 U",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U\u0027 R U R\u0027 U F\u0027 U\u0027 F",
+                                     "votes":  25
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U R\u0027 d R\u0027 U\u0027 R",
+                                     "votes":  17
+                                 },
+                                 {
+                                     "alg":  "U2 R U R\u0027 F R\u0027 F\u0027 R",
+                                     "votes":  16
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R U R\u0027 U y\u0027 R\u0027 U\u0027 R",
+                                     "votes":  5
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U2 F U F\u0027 U\u0027 L\u0027 U L",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "U2 L F\u0027 L\u0027 F U2 L\u0027 U\u0027 L",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F R\u0027 F R F\u0027 U F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U\u0027 F U F\u0027 U L\u0027 U\u0027 L",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U\u0027 L U L\u0027 U f\u0027 L\u0027 f",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U2 L U L\u0027 U\u0027 L F U F\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L U L\u0027 y R\u0027 U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U2 L U M U L\u0027 U\u0027 M\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U\u0027 f R f\u0027 U R\u0027 U\u0027 R",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F R\u0027 F\u0027 R U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U2 f R f\u0027 U\u0027 R\u0027 U R",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "U\u0027 R\u0027 F\u0027 U F U\u0027 R U R\u0027 U\u0027 R",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  36,
+        "group":  "Edge In Slot",
+        "setup":  "R U\u0027 R\u0027 U2\u0027 F R\u0027 F\u0027 R U2\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "U F\u0027 U\u0027 F U\u0027 R U R\u0027",
+                                     "votes":  23
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 F R F\u0027 U2 R U R\u0027",
+                                     "votes":  14
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U R U R\u0027 U\u0027 F\u0027 U\u0027 F",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "R2 u R U R\u0027 U\u0027 u\u0027 R\u0027 U R\u0027",
+                                     "votes":  3
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "U L\u0027 U\u0027 L d\u0027 L U L\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "U L\u0027 U\u0027 L U\u0027 F U F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U2 L\u0027 U L U F U F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U2 L\u0027 U\u0027 L F\u0027 r U r\u0027",
+                                     "votes":  2
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "U f\u0027 L\u0027 f U\u0027 L U L\u0027",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "U2 f\u0027 L\u0027 f U L U\u0027 L\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "L F\u0027 L F L\u0027 U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "y U R\u0027 U\u0027 R U\u0027 f R f\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "U R\u0027 U\u0027 R U\u0027 f R f\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "U2 R\u0027 U\u0027 R U R\u0027 F\u0027 U\u0027 F R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U\u0027 R y U\u0027 R U R\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "U R\u0027 U\u0027 R U\u0027 y R U R\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  37,
+        "group":  "Pieces In Slot",
+        "setup":  "R U\u0027 R U2\u0027 F R2\u0027 F\u0027 U2\u0027 R2\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R2 U2 F R2 F\u0027 U2 R\u0027 U R\u0027",
+                                     "votes":  43
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F R F\u0027 R U\u0027 R\u0027 U R U\u0027 R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  20
+                                 },
+                                 {
+                                     "alg":  "R U2 R\u0027 U R U2 R\u0027 U F\u0027 U\u0027 F",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U2 R U2 R\u0027 U y\u0027 R\u0027 U\u0027 R",
+                                     "votes":  7
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L2 U2 F\u0027 L2 F U2 L U\u0027 L",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U2 L U\u0027 L\u0027 U2 L U\u0027 F U F\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U2 L\u0027 U2 L U\u0027 y\u0027 R U R\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F R L\u0027 U\u0027 L U\u0027 R\u0027 F R L\u0027 U\u0027 L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 l\u0027 U2 L2 U L2 U l",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "f\u0027 L f U\u0027 L U2 L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L U2 L\u0027 U L U2 L\u0027 U f\u0027 L\u0027 f",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L\u0027 f U f\u0027 L\u0027 U2 L2 U L2 U L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U R r U2 R2 U\u0027 R2 U\u0027 r\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U2 R U\u0027 R\u0027 U2 R U\u0027 f R f\u0027",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R f R U R2 U\u0027 R f\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U2 R\u0027 U2 R U\u0027 f R f\u0027",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  38,
+        "group":  "Pieces In Slot",
+        "setup":  "R U\u0027 R\u0027 U R U2\u0027 R\u0027 U R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U\u0027 R U R\u0027 U2 R U\u0027 R\u0027",
+                                     "votes":  23
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 R U2 R\u0027 U\u0027 R U R\u0027",
+                                     "votes":  13
+                                 },
+                                 {
+                                     "alg":  "R2 U2 R\u0027 U\u0027 R U\u0027 R\u0027 U2 R\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U\u0027 R U R\u0027 U\u0027 R U2 R\u0027",
+                                     "votes":  4
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U L U\u0027 L\u0027 U2 L U\u0027 L\u0027 U L",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "F R U2 R\u0027 U\u0027 R U R\u0027 U2 F\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U2 L\u0027 U\u0027 L U\u0027 L\u0027 U2 L2",
+                                     "votes":  0
+                                 },
+                                 {
+                                     "alg":  "F U\u0027 R U2 R\u0027 U\u0027 R U2 R\u0027 F\u0027",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U L\u0027 U\u0027 L U2 L\u0027 U\u0027 L U L\u0027",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "L2 U2 L\u0027 U\u0027 L U\u0027 L\u0027 U2 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U\u0027 L U L\u0027 U\u0027 L U2 L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U\u0027 L U L\u0027 U2 L U\u0027 L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U2 R\u0027 U R U\u0027 R\u0027 U\u0027 R",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U\u0027 R\u0027 U2 R U\u0027 R\u0027 U R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U2 R\u0027 U\u0027 R U\u0027 R\u0027 U2 R2",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  39,
+        "group":  "Pieces In Slot",
+        "setup":  "R U\u0027 R\u0027 U\u0027 R U R\u0027 U2\u0027 R U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U R U2 R\u0027 U R U\u0027 R\u0027",
+                                     "votes":  30
+                                 },
+                                 {
+                                     "alg":  "R U2 R U R\u0027 U R U2 R2",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U2 R U\u0027 R\u0027 U R U R\u0027",
+                                     "votes":  4
+                                 },
+                                 {
+                                     "alg":  "R U2 R\u0027 U R U\u0027 R\u0027 U R U R\u0027",
+                                     "votes":  3
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U\u0027 L U L\u0027 U2 L U L\u0027 U\u0027 L",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "F\u0027 L F L2 U2 L U L\u0027 U\u0027 L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U L\u0027 U\u0027 L U2 L\u0027 U L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "F U2 R U\u0027 R\u0027 U R U2 R\u0027 F\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "L U L\u0027 U2 L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  8
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 U L U2 L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L U2 L\u0027 U L U\u0027 L\u0027 U L U L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L U2 L U L\u0027 U L U2 L2",
+                                     "votes":  0
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U\u0027 R U R\u0027 U2 R U R\u0027 U\u0027 R",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R U R\u0027 U\u0027 R U2 R\u0027 U R",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "f R2 U R\u0027 U\u0027 F R\u0027 f\u0027 U F\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "R2 U2 R U R\u0027 U R U2 R",
+                                     "votes":  0
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  40,
+        "group":  "Pieces In Slot",
+        "setup":  "R U R\u0027 F U R U\u0027 R\u0027 F\u0027 R U R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "r U\u0027 r\u0027 U2 r U r\u0027 R U R\u0027",
+                                     "votes":  27
+                                 },
+                                 {
+                                     "alg":  "F\u0027 L\u0027 U2 L F R U R\u0027",
+                                     "votes":  15
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 F R U R\u0027 U\u0027 F\u0027 R U\u0027 R\u0027",
+                                     "votes":  10
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 U\u0027 R U\u0027 R\u0027 U y\u0027 R\u0027 U\u0027 R",
+                                     "votes":  9
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "L\u0027 U L F R U2 R\u0027 F\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L l\u0027 U l U2 l\u0027 U\u0027 l",
+                                     "votes":  3
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L R\u0027 F R U2 R\u0027 F\u0027 R",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U2 y L U L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "l U\u0027 l\u0027 U2 l U l\u0027 L U L\u0027",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "f\u0027 L f L F U2 F\u0027 L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "f\u0027 L f U2 L U L\u0027 U L U\u0027 L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "f\u0027 L f U2 L U L\u0027 U2 L U2 L\u0027",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "R\u0027 U R r\u0027 U r U2 r\u0027 U\u0027 r",
+                                     "votes":  6
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F\u0027 U2 F R f R f\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R f U R2 U\u0027 f\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "R2 F\u0027 U\u0027 F U R U\u0027 R",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    },
+    {
+        "id":  41,
+        "group":  "Pieces In Slot",
+        "setup":  "R F U R U\u0027 R\u0027 F\u0027 U\u0027 R\u0027",
+        "slots":  {
+                      "FR":  [
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 r U\u0027 r\u0027 U2 r U r\u0027",
+                                     "votes":  25
+                                 },
+                                 {
+                                     "alg":  "R U\u0027 R\u0027 F\u0027 L\u0027 U2 L F",
+                                     "votes":  9
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 y M U\u0027 R\u0027 F R U M\u0027",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "R U R\u0027 U\u0027 R U\u0027 R\u0027 U2 y\u0027 R\u0027 U\u0027 R",
+                                     "votes":  6
+                                 }
+                             ],
+                      "FL":  [
+                                 {
+                                     "alg":  "l\u0027 U l U2 l\u0027 U\u0027 l L\u0027 U\u0027 L",
+                                     "votes":  7
+                                 },
+                                 {
+                                     "alg":  "L\u0027 U L U L\u0027 U L U\u0027 y\u0027 R U R\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "F R U2 R\u0027 F\u0027 L\u0027 U\u0027 L",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "R\u0027 F R U2 R\u0027 F\u0027 R L\u0027 U\u0027 L",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BL":  [
+                                 {
+                                     "alg":  "f\u0027 L f U\u0027 L U L\u0027 U L U L\u0027",
+                                     "votes":  2
+                                 },
+                                 {
+                                     "alg":  "L2 F U F\u0027 U\u0027 L\u0027 U L\u0027",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L F U2 F\u0027 L\u0027 f\u0027 L\u0027 f",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "L U\u0027 L\u0027 d\u0027 U\u0027 R\u0027 U\u0027 R U\u0027 R\u0027 U R",
+                                     "votes":  1
+                                 }
+                             ],
+                      "BR":  [
+                                 {
+                                     "alg":  "r\u0027 U r U2 r\u0027 U\u0027 r R\u0027 U\u0027 R",
+                                     "votes":  5
+                                 },
+                                 {
+                                     "alg":  "R\u0027 U R\u0027 U\u0027 F\u0027 U F R2",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "f R\u0027 f\u0027 U2 R\u0027 U\u0027 R U\u0027 R\u0027 U R",
+                                     "votes":  1
+                                 },
+                                 {
+                                     "alg":  "f R\u0027 f\u0027 U2 R\u0027 U\u0027 R U2 R\u0027 U2 R",
+                                     "votes":  1
+                                 }
+                             ]
+                  }
+    }
+]

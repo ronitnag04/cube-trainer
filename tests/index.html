@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>running</title></head>
+<body>
+<pre id="out">running…</pre>
+<script type="module">
+  import('./tests.js').catch((e) => {
+    document.getElementById('out').textContent = 'ERROR ' + e.stack;
+    document.title = 'ERROR';
+  });
+</script>
+</body>
+</html>

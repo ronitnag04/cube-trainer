@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>building</title></head>
+<body>
+<pre id="summary">building…</pre>
+<pre id="out"></pre>
+<script type="module">
+  import('./build.js').catch((e) => {
+    document.getElementById('summary').textContent = 'ERROR ' + e.stack;
+    document.title = 'ERROR';
+  });
+</script>
+</body>
+</html>

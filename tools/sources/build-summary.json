@@ -1,0 +1,31 @@
+﻿{
+  "speedcubedb": 622,
+  "cubeskills": 205,
+  "cubeskillsUnclassified": [
+    "p4 U (R U' R' U) (R' U' R)",
+    "p5 (L U L') y' (U R U' R')",
+    "p6 (U' R U' R') U' (L' U' L)",
+    "p8 U' (L' U L U') (L U' L')"
+  ],
+  "cubejourney": 41,
+  "perSlot": {
+    "FR": 199,
+    "FL": 176,
+    "BL": 165,
+    "BR": 169
+  },
+  "rotationlessPrimary": {
+    "FR": 41,
+    "FL": 41,
+    "BL": 41,
+    "BR": 41
+  },
+  "noRotationNoWidePrimary": {
+    "FR": 41,
+    "FL": 41,
+    "BL": 41,
+    "BR": 41
+  },
+  "emptySlots": [],
+  "log": []
+}

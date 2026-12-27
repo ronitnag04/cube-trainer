@@ -1,0 +1,14 @@
+# test output
+tests/last-run.txt
+tests/*.png
+
+# raw third-party downloads and scratch files (re-download to rebuild F2L data)
+tools/sources/*.pdf
+tools/sources/*.html
+tools/sources/cubeskills-raw.txt
+tools/sources/cubeskills-lines.txt
+tools/sources/*-log.txt
+tools/sources/probe.txt
+
+.DS_Store
+Thumbs.db
