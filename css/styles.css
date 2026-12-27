@@ -135,6 +135,25 @@ body.in-session .tabs { display: none; }
 .grp-form[hidden] { display: none; }
 .mine-form textarea { margin-top: 6px; }
 
+/* ---- status editor ---- */
+.filter-row { display: flex; align-items: center; gap: 10px; }
+.filter-row .chips { flex: 1; min-width: 0; }
+.edit-status { flex: none; font-size: 15px; white-space: nowrap; }
+.achip-gap { display: block; }
+.action-bar:disabled { opacity: 0.45; cursor: default; }
+.status-sheet {
+  position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.55);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 0 12px calc(env(safe-area-inset-bottom) + 12px);
+}
+.status-sheet[hidden] { display: none; }
+.sheet-card { width: 100%; max-width: 480px; background: var(--card); border-radius: 16px; padding: 14px; }
+.sheet-card .button.block { margin-top: 8px; }
+.sheet-card .button.sheet-btn { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text); }
+.dot-inline { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: #636366; }
+.dot-inline.learning { background: var(--orange); }
+.dot-inline.learned { background: var(--green); }
+
 /* ---- notation ---- */
 .notation-text { margin: -2px 4px 10px; }
 .notation-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }

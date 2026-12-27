@@ -58,7 +58,7 @@ function route() {
   const params = new URLSearchParams(query);
   const parts = path.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
   const [view, arg] = parts;
-  const tab = !view || ['set', 'case', 'notation'].includes(view) ? 'algs' : view === 'settings' ? 'settings' : 'train';
+  const tab = !view || ['set', 'case', 'notation', 'status'].includes(view) ? 'algs' : view === 'settings' ? 'settings' : 'train';
   $tabs.querySelectorAll('a').forEach((a) => a.classList.toggle('active', a.dataset.tab === tab));
   document.body.classList.toggle('in-session', view === 'session');
 
@@ -67,6 +67,7 @@ function route() {
   if (view === 'case' && ITEM_BY_KEY[arg]) return renderCase(ITEM_BY_KEY[arg]);
   if (view === 'train') return renderTrain(SETS[arg] ? arg : store.data.settings.lastSet ?? 'f2l');
   if (view === 'select' && SETS[arg]) return renderSelect(arg);
+  if (view === 'status' && SETS[arg]) return renderStatusEditor(arg, params);
   if (view === 'session' && SETS[arg]) return renderSession(arg, params);
   if (view === 'settings') return renderSettings();
   if (view === 'notation') return renderNotation();
@@ -194,7 +195,10 @@ function renderSet(set, params) {
     <div class="segmented">${ANGLES.map((a) => `<a href="${q({ angle: a.id })}" class="${a.id === angle ? 'on' : ''}">${a.id}</a>`).join('')}</div>
     <p class="muted center small">${angleLabel(angle)} slot</p>` : '';
   const filterBar = `
-    <div class="chips">${['all', 'new', 'learning', 'learned'].map((f) => `<a href="${q({ filter: f })}" class="chip ${f === filter ? 'on' : ''}">${f === 'all' ? 'All' : STATUS_LABEL[f]}</a>`).join('')}</div>`;
+    <div class="filter-row">
+      <div class="chips">${['all', 'new', 'learning', 'learned'].map((f) => `<a href="${q({ filter: f })}" class="chip ${f === filter ? 'on' : ''}">${f === 'all' ? 'All' : STATUS_LABEL[f]}</a>`).join('')}</div>
+      <a class="plain-link edit-status" href="#/status/${set}?filter=${filter}">Edit status</a>
+    </div>`;
   const groups = SETS[set].groups.map((g) => {
     const inGroup = items.filter((i) => i.group === g);
     if (!inGroup.length) return '';
@@ -513,27 +517,7 @@ function renderSelect(set) {
         <button class="button" data-act="save-preset" ${sel.size ? '' : 'disabled'}>Save current selection</button>
       </div>`;
 
-    const groups = SETS[set].groups.map((g) => {
-      const cases = casesInSet(set).filter((c) => c.group === g);
-      const groupKeys = itemsInSet(set).filter((i) => i.group === g).map((i) => i.key);
-      const rows = set === 'f2l'
-        ? cases.map((c) => {
-          const keys = ANGLES.map((a) => f2lKey(c.caseId, a.id));
-          return `
-            <div class="sel-row">
-              <button class="sel-case" data-row="${c.caseId}">${diagram(c)}<span>${c.caseId}</span></button>
-              <div class="angle-chips">${ANGLES.map((a, i) => `<button class="achip ${sel.has(keys[i]) ? 'on' : ''} ${store.statusOf(keys[i])}" data-key="${keys[i]}">${a.id}</button>`).join('')}</div>
-            </div>`;
-        }).join('')
-        : `<div class="grid">${cases.map((c) => `
-            <button class="case-card sel ${sel.has(c.key) ? 'on' : ''}" data-key="${c.key}">
-              <span class="dot ${store.statusOf(c.key)}"></span>${diagram(c)}<div class="case-name">${esc(c.name)}</div>
-            </button>`).join('')}</div>`;
-      return `
-        <div class="section-head"><h2 class="section">${esc(g)}</h2>
-        <button class="plain-link" data-group="${esc(g)}">${groupKeys.every((k) => sel.has(k)) ? 'Clear' : 'Select all'}</button></div>
-        ${set === 'f2l' ? `<div class="card sel-list">${rows}</div>` : rows}`;
-    }).join('');
+    const groups = caseGrid(set, sel);
 
     page(`Select ${SETS[set].title}`, `
       <p class="muted">${set === 'f2l' ? `Tap a slot to toggle that case/slot pair. Tap the diagram to toggle the whole case. ${f2lSummary([...sel])}.` : `${sel.size} selected.`}</p>
@@ -542,19 +526,7 @@ function renderSelect(set) {
     { back: { href: `#/train/${set}`, label: 'Train' } });
     window.scrollTo(0, scrollY);
 
-    $app.querySelectorAll('[data-key]').forEach((b) => b.addEventListener('click', () => {
-      sel.has(b.dataset.key) ? sel.delete(b.dataset.key) : sel.add(b.dataset.key);
-      commit();
-    }));
-    $app.querySelectorAll('[data-row]').forEach((b) => b.addEventListener('click', () => {
-      toggleAll(ANGLES.map((a) => f2lKey(Number(b.dataset.row), a.id)));
-    }));
-    $app.querySelectorAll('[data-angle]').forEach((b) => b.addEventListener('click', () => {
-      toggleAll(itemsInSet('f2l').filter((i) => i.angle === b.dataset.angle).map((i) => i.key));
-    }));
-    $app.querySelectorAll('[data-group]').forEach((b) => b.addEventListener('click', () => {
-      toggleAll(itemsInSet(set).filter((i) => i.group === b.dataset.group).map((i) => i.key));
-    }));
+    bindCaseGrid(set, sel, commit, toggleAll);
     $app.querySelectorAll('[data-load]').forEach((b) => b.addEventListener('click', () => {
       sel.clear();
       presets[b.dataset.load].forEach((k) => sel.add(k));
@@ -575,6 +547,130 @@ function renderSelect(set) {
         if (name?.trim()) { presets[name.trim()] = [...sel]; commit(); }
       }
       if (act === 'done') location.hash = `#/train/${set}`;
+    }));
+  }
+  draw();
+}
+
+// ---- shared case grid (trainer selection and status editor) ----------------
+
+/**
+ * Selectable grid of every case in a set: F2L as case rows with one chip per
+ * slot, OLL/PLL as case cards. `sel` holds the selected item keys. Status is
+ * shown with the usual dots (orange = learning, green = learned).
+ */
+function caseGrid(set, sel, { only = null } = {}) {
+  return SETS[set].groups.map((g) => {
+    const visible = (k) => !only || only(k);
+    const cases = casesInSet(set).filter((c) => c.group === g)
+      .filter((c) => (set === 'f2l' ? ANGLES.some((a) => visible(f2lKey(c.caseId, a.id))) : visible(c.key)));
+    if (!cases.length) return '';
+    const groupKeys = itemsInSet(set).filter((i) => i.group === g).map((i) => i.key).filter(visible);
+    const rows = set === 'f2l'
+      ? cases.map((c) => {
+        const keys = ANGLES.map((a) => f2lKey(c.caseId, a.id));
+        return `
+          <div class="sel-row">
+            <button class="sel-case" data-row="${c.caseId}">${diagram(c)}<span>${c.caseId}</span></button>
+            <div class="angle-chips">${ANGLES.map((a, i) => (visible(keys[i])
+              ? `<button class="achip ${sel.has(keys[i]) ? 'on' : ''} ${store.statusOf(keys[i])}" data-key="${keys[i]}">${a.id}</button>`
+              : '<span class="achip-gap"></span>')).join('')}</div>
+          </div>`;
+      }).join('')
+      : `<div class="grid">${cases.map((c) => `
+          <button class="case-card sel ${sel.has(c.key) ? 'on' : ''}" data-key="${c.key}">
+            <span class="dot ${store.statusOf(c.key)}"></span>${diagram(c)}<div class="case-name">${esc(c.name)}</div>
+          </button>`).join('')}</div>`;
+    return `
+      <div class="section-head"><h2 class="section">${esc(g)}</h2>
+      <button class="plain-link" data-group="${esc(g)}">${groupKeys.every((k) => sel.has(k)) ? 'Clear' : 'Select all'}</button></div>
+      ${set === 'f2l' ? `<div class="card sel-list">${rows}</div>` : rows}`;
+  }).join('');
+}
+
+/** Tap handling for caseGrid: single chips/cards, whole F2L rows, slot columns, groups. */
+function bindCaseGrid(set, sel, commit, toggleAll, { only = null } = {}) {
+  const visible = (k) => !only || only(k);
+  $app.querySelectorAll('[data-key]').forEach((b) => b.addEventListener('click', () => {
+    sel.has(b.dataset.key) ? sel.delete(b.dataset.key) : sel.add(b.dataset.key);
+    commit();
+  }));
+  $app.querySelectorAll('[data-row]').forEach((b) => b.addEventListener('click', () => {
+    toggleAll(ANGLES.map((a) => f2lKey(Number(b.dataset.row), a.id)).filter(visible));
+  }));
+  $app.querySelectorAll('[data-angle]').forEach((b) => b.addEventListener('click', () => {
+    toggleAll(itemsInSet('f2l').filter((i) => i.angle === b.dataset.angle).map((i) => i.key).filter(visible));
+  }));
+  $app.querySelectorAll('[data-group]').forEach((b) => b.addEventListener('click', () => {
+    toggleAll(itemsInSet(set).filter((i) => i.group === b.dataset.group).map((i) => i.key).filter(visible));
+  }));
+}
+
+// ---- status editor ---------------------------------------------------------
+
+function renderStatusEditor(set, params) {
+  const sel = new Set();
+  let filter = params.get('filter') ?? 'all';
+  const only = () => (filter === 'all' ? null : (k) => store.statusOf(k) === filter);
+  const toggleAll = (keys) => {
+    const allOn = keys.length && keys.every((k) => sel.has(k));
+    keys.forEach((k) => (allOn ? sel.delete(k) : sel.add(k)));
+    draw();
+  };
+
+  function draw() {
+    const scrollY = window.scrollY;
+    const keys = itemsInSet(set).map((i) => i.key);
+    const shown = keys.filter((k) => !only() || only()(k));
+    // keep the selection to what is on screen
+    [...sel].forEach((k) => { if (!shown.includes(k)) sel.delete(k); });
+    const count = (s) => keys.filter((k) => store.statusOf(k) === s).length;
+    const filterBar = `
+      <div class="chips">${['all', 'new', 'learning', 'learned'].map((f) => `<button class="chip ${f === filter ? 'on' : ''}" data-filter="${f}">${f === 'all' ? 'All' : `${STATUS_LABEL[f]} (${count(f)})`}</button>`).join('')}</div>`;
+    const quick = `
+      <div class="chips">
+        <button class="chip" data-act="all">Select all</button>
+        <button class="chip" data-act="none">None</button>
+        ${set === 'f2l' ? ANGLES.map((a) => {
+          const col = shown.filter((k) => k.endsWith(`:${a.id}`));
+          return `<button class="chip ${col.length && col.every((k) => sel.has(k)) ? 'on' : ''}" data-angle="${a.id}">All ${a.id}</button>`;
+        }).join('') : ''}
+      </div>`;
+    const grid = caseGrid(set, sel, { only: only() });
+
+    page(`${SETS[set].title} status`, `
+      <p class="muted">Select ${set === 'f2l' ? 'case/slot pairs (tap a diagram for the whole case)' : 'cases'}, then set their status. ${sel.size} selected.</p>
+      ${filterBar}${quick}
+      ${grid || '<p class="empty">No cases have this status.</p>'}
+      <div class="status-sheet" hidden>
+        <div class="sheet-card">
+          <div class="muted small center">Set ${sel.size} ${sel.size === 1 ? 'item' : 'items'} to</div>
+          ${['new', 'learning', 'learned'].map((s) => `<button class="button block sheet-btn" data-set-status="${s}"><span class="dot-inline ${s}"></span>${STATUS_LABEL[s]}</button>`).join('')}
+          <button class="button plain block" data-act="sheet-cancel">Cancel</button>
+        </div>
+      </div>
+      <button class="action-bar" data-act="open-sheet" ${sel.size ? '' : 'disabled'}>Set status${sel.size ? ` (${sel.size})` : ''}${chevron('right')}</button>`,
+    { back: { href: `#/set/${set}`, label: SETS[set].title } });
+    window.scrollTo(0, scrollY);
+
+    bindCaseGrid(set, sel, draw, toggleAll, { only: only() });
+    const sheet = $app.querySelector('.status-sheet');
+    $app.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => {
+      filter = b.dataset.filter;
+      draw();
+    }));
+    $app.querySelectorAll('[data-act]').forEach((b) => b.addEventListener('click', () => {
+      const act = b.dataset.act;
+      if (act === 'all') toggleAll(shown.filter((k) => !sel.has(k)).length ? shown.filter((k) => !sel.has(k)) : shown);
+      if (act === 'none') { sel.clear(); draw(); }
+      if (act === 'open-sheet' && sel.size) sheet.hidden = false;
+      if (act === 'sheet-cancel') sheet.hidden = true;
+    }));
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.hidden = true; });
+    $app.querySelectorAll('[data-set-status]').forEach((b) => b.addEventListener('click', () => {
+      store.setStatusMany([...sel], b.dataset.setStatus);
+      sel.clear();
+      draw();
     }));
   }
   draw();

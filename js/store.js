@@ -47,6 +47,15 @@ export function setStatus(key, status) {
   save();
 }
 
+/** Set the same status on many items with a single save. */
+export function setStatusMany(keys, status) {
+  for (const key of keys) {
+    if (status === 'new') delete data.status[key];
+    else data.status[key] = status;
+  }
+  save();
+}
+
 export function setCustom(key, alg) {
   if (alg) data.custom[key] = alg;
   else delete data.custom[key];
