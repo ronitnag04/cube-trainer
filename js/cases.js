@@ -21,6 +21,24 @@ export function normAlg(text) {
 }
 export const sameAlg = (a, b) => a != null && b != null && normAlg(a) === normAlg(b);
 
+/**
+ * Whether `text` is a way of writing `base`: the same moves, except that a double
+ * move may be split into two quarter turns the same way (L2 as L L or L' L').
+ * Unparsable text is never a grouping.
+ */
+export function isGroupingOf(text, base) {
+  let a, b;
+  try { a = parseAlg(text); b = parseAlg(base); } catch { return false; }
+  let j = 0;
+  for (const m of b) {
+    const t = a[j], u = a[j + 1];
+    if (t && t.f === m.f && t.n === m.n) j += 1;
+    else if (m.n === 2 && t && u && t.f === m.f && u.f === m.f && t.n === u.n && (t.n === 1 || t.n === 3)) j += 2;
+    else return false;
+  }
+  return j === a.length;
+}
+
 /** Algorithm metadata, shown when the alternates list is open. */
 export function describe(alg, extra = {}) {
   const moves = parseAlg(alg);

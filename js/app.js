@@ -1,4 +1,4 @@
-import { SETS, ITEMS, ITEM_BY_KEY, itemsInSet, casesInSet, f2lKey, scrambleFor, checkAlg, aufMoves, describe, sameAlg, normAlg } from './cases.js';
+import { SETS, ITEMS, ITEM_BY_KEY, itemsInSet, casesInSet, f2lKey, scrambleFor, checkAlg, aufMoves, describe, sameAlg, normAlg, isGroupingOf } from './cases.js';
 import { parseAlg } from './cube.js';
 import { ANGLES } from './angles.js';
 import { diagram } from './render.js';
@@ -459,7 +459,7 @@ function renderCase(item) {
     const r = checkAlg(item, text);
     if (!r.ok) { msg.textContent = r.message; msg.className = 'small bad'; return; }
     // Same moves as an algorithm already listed: keep it as a grouping of that one.
-    const existing = options.find((o) => sameAlg(o.alg, r.alg));
+    const existing = options.find((o) => isGroupingOf(r.alg, o.alg));
     if (existing) {
       if (r.alg !== existing.alg) store.addGrouping(item.key, normAlg(existing.alg), r.alg);
       msg.textContent = 'Same moves as an algorithm already in the list, so it was saved as a grouping of that algorithm.';
@@ -483,7 +483,7 @@ function groupingError(text, base) {
   }
   if (depth) return 'A ( is missing its ).';
   try { parseAlg(text); } catch (e) { return e.message; }
-  if (!sameAlg(text, base)) return 'Only brackets can change here. To use different moves, add your own algorithm below.';
+  if (!isGroupingOf(text, base)) return 'Only brackets can change here, and a double move can be split (L2 as L L). To use different moves, add your own algorithm below.';
   return null;
 }
 

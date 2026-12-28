@@ -2,7 +2,7 @@
 import {
   solvedCube, parseAlg, applyAlg, invertAlg, algToString, stickersSolved, toFaceMoves, simplify,
 } from '../js/cube.js';
-import { ITEMS, itemsInSet, caseState, scrambleFor, checkAlg, goalReached, sameAlg } from '../js/cases.js';
+import { ITEMS, itemsInSet, caseState, scrambleFor, checkAlg, goalReached, sameAlg, isGroupingOf } from '../js/cases.js';
 import { ANGLES } from '../js/angles.js';
 import { facelets, f2lScramble, setsUpCase } from '../js/scrambler.js';
 
@@ -171,6 +171,16 @@ check('checkAlg accepts standard F2L alg', checkAlg(ITEMS[0], ITEMS[0].alg).ok);
     itemsInSet('oll').every((i) => i.alg.includes('(')) && t.alg.includes('('));
   check('F2L algs from CubeSkills keep their groupings',
     itemsInSet('f2l').some((i) => i.algs.some((a) => a.alg.includes('(') && a.sources.includes('CubeSkills'))));
+}
+// a grouping may split a double move into two quarter turns the same way
+{
+  const base = "U L' U L2 F' L' F L' U L";
+  check('Grouping may split a double move (L2 as L L or L\' L\')',
+    isGroupingOf("U (L' U L) (L F' L' F) (L' U L)", base) && isGroupingOf("U L' U L' L' F' L' F L' U L", base)
+    && isGroupingOf(base, base) && isGroupingOf("(R U R' U') (R' F R2') (U' R' U') (R U R' F')", "R U R' U' R' F R2 U' R' U' R U R' F'"));
+  check('Grouping rejects other move changes',
+    !isGroupingOf("U L' U L L' F' L' F L' U L", base) && !isGroupingOf("U L' U L L L F' L' F L' U L", base)
+    && !isGroupingOf("U L' U F' L' F L' U L", base) && !isGroupingOf("U L' U L2 F' L' F L' U L U", base) && !isGroupingOf('Q', base));
 }
 check('checkAlg rejects wrong alg', !checkAlg(ITEMS[0], "R U R'").ok);
 check('checkAlg reports bad notation', !checkAlg(ITEMS[0], 'Q').ok);
