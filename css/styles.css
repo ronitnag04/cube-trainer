@@ -314,7 +314,19 @@ textarea {
 .result-diagram { width: 110px; flex: none; }
 .result-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .result-info .row { margin-top: 6px; }
-.session-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; }
+.session-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; }
+.skipped-prompt { margin: auto 0; }
+.skipped-prompt[hidden], .session-mid [hidden] { display: none; }
+.skipped-prompt .button.block:first-child { margin-top: 0; }
+.timer-pad[hidden] { display: none; }
+.session-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; justify-content: center; }
+.nav-arrow {
+  width: 56px; height: 56px; flex: none; display: flex; align-items: center; justify-content: center;
+  border: 0; border-radius: 50%; background: var(--card); color: var(--accent); padding: 0;
+}
+.nav-arrow .chev-icon { width: 12px; height: 20px; }
+.nav-arrow:active { background: var(--card-2); }
+.nav-arrow:disabled { color: var(--muted); opacity: 0.4; }
 body.in-session #app { padding-bottom: 0; }
 
 .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }

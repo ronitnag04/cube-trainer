@@ -98,6 +98,16 @@ export function addTime(key, ms) {
   save();
 }
 
+/** Removes one recorded time (the most recent one equal to `ms`). */
+export function removeTime(key, ms) {
+  const list = data.times[key];
+  const i = list?.lastIndexOf(Math.round(ms)) ?? -1;
+  if (i < 0) return;
+  list.splice(i, 1);
+  if (!list.length) delete data.times[key];
+  save();
+}
+
 export function statsFor(key) {
   const list = data.times[key] ?? [];
   if (!list.length) return null;
