@@ -315,6 +315,10 @@ textarea {
 .result-info { flex: 1; display: flex; flex-direction: column; gap: 4px; }
 .result-info .row { margin-top: 6px; }
 .session-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; }
+.skipped-prompt { margin: auto 0; }
+.skipped-prompt[hidden], .session-mid [hidden] { display: none; }
+.skipped-prompt .button.block:first-child { margin-top: 0; }
+.timer-pad[hidden] { display: none; }
 .session-mid { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; justify-content: center; }
 .nav-arrow {
   width: 56px; height: 56px; flex: none; display: flex; align-items: center; justify-content: center;

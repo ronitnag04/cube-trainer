@@ -754,6 +754,7 @@ function renderSession(set, params) {
   let holdTimer = null;
   let advanceTimer = null;
   let raf = null;
+  let redoing = false; // Recap: going back through the skipped cases before finishing
   if (set === 'f2l') warmUp();
 
   $app.innerHTML = `
@@ -768,6 +769,7 @@ function renderSession(set, params) {
         <div class="muted small" id="hint"></div>
       </div>
       <div class="result" id="result" hidden></div>
+      <div class="card skipped-prompt" id="skipped" hidden></div>
       <div class="session-foot">
         <button class="nav-arrow" id="prev" aria-label="Previous case">${chevron('left')}</button>
         <div class="session-mid">
@@ -783,7 +785,9 @@ function renderSession(set, params) {
   const $hint = $app.querySelector('#hint');
   const $result = $app.querySelector('#result');
   const $scramble = $app.querySelector('#scramble');
+  const $skipped = $app.querySelector('#skipped');
   const entry = () => history[pos];
+  const unsolved = () => history.filter((e) => e.ms == null).length;
 
   /** Adds a new case to the history; false when a recap has no cases left. */
   function addCase() {
@@ -821,6 +825,9 @@ function renderSession(set, params) {
     clearTimeout(advanceTimer);
     pos = i;
     const e = entry();
+    $skipped.hidden = true;
+    $pad.hidden = false;
+    $app.querySelector('#peek').hidden = false;
     showScramble();
     $app.querySelector('#progress').textContent = recap ? `${pos + 1}/${total}` : `${total} in pool`;
     $app.querySelector('#prev').disabled = pos === 0;
@@ -840,9 +847,36 @@ function renderSession(set, params) {
   }
 
   function forward() {
-    if (pos < history.length - 1) show(pos + 1);
-    else if (addCase()) show(history.length - 1);
+    if (redoing) {
+      const i = history.findIndex((e, k) => k > pos && e.ms == null);
+      if (i >= 0) return show(i);
+    } else if (pos < history.length - 1) return show(pos + 1);
+    else if (addCase()) return show(history.length - 1);
+    // Recap has shown every case: offer the skipped ones before finishing
+    if (unsolved()) askSkipped();
     else finish();
+  }
+
+  function askSkipped() {
+    clearTimeout(advanceTimer);
+    timerState = 'review'; // the pad is hidden; keeps the space bar from starting a timer
+    pos = history.length; // past the last case, so ‹ goes back to it
+    const n = unsolved();
+    $app.querySelector('#prev').disabled = false;
+    $pad.hidden = true;
+    $result.hidden = true;
+    $app.querySelector('#peek').hidden = true;
+    $scramble.classList.remove('loading');
+    $scramble.textContent = `${n} skipped`;
+    $skipped.hidden = false;
+    $skipped.innerHTML = `
+      <button class="button primary block" id="do-skipped">Do skipped cases</button>
+      <button class="button block" id="finish">Finish</button>`;
+    $skipped.querySelector('#do-skipped').addEventListener('click', () => {
+      redoing = true;
+      show(history.findIndex((e) => e.ms == null));
+    });
+    $skipped.querySelector('#finish').addEventListener('click', finish);
   }
 
   function back() {
@@ -889,7 +923,7 @@ function renderSession(set, params) {
     $app.querySelector('.session').innerHTML = `
       <h1 class="large-title">Recap done</h1>
       <div class="card stats-row">
-        <div><div class="muted small">Cases</div><div class="stat">${total}</div></div>
+        <div><div class="muted small">Solved</div><div class="stat">${times.length}/${total}</div></div>
         <div><div class="muted small">Mean</div><div class="stat">${fmt(mean)}</div></div>
       </div>
       <button class="button primary block" id="again">Go again</button>
@@ -953,7 +987,7 @@ function renderSession(set, params) {
   $app.querySelector('#prev').addEventListener('click', back);
   $app.querySelector('#fwd').addEventListener('click', () => { if (timerState !== 'running') forward(); });
   $app.querySelector('#peek').addEventListener('click', () => {
-    if (timerState === 'running') return;
+    if (timerState === 'running' || !entry()) return;
     if ($result.hidden) showResult();
     else { $result.hidden = true; syncPeek(); }
   });
