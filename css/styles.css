@@ -135,6 +135,31 @@ body.in-session .tabs { display: none; }
 .grp-form[hidden] { display: none; }
 .mine-form textarea { margin-top: 6px; }
 
+/* ---- case header: title with previous / next case ---- */
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.title-row .large-title { min-width: 0; }
+.case-nav { flex: none; display: flex; gap: 8px; margin-top: 4px; }
+.nav-btn {
+  width: 36px; height: 36px; border-radius: 18px; display: grid; place-items: center;
+  background: var(--card); color: var(--accent);
+}
+.nav-btn .chev-icon { width: 9px; height: 15px; }
+.nav-btn.off { color: #48484a; }
+
+/* ---- F2L case cards: one dot per slot in the matching corner ---- */
+.thumb { position: relative; width: 78%; margin: 4px auto 6px; }
+.case-card .thumb .diagram { width: 100%; margin: 0; }
+.slot-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 2px var(--card); }
+.slot-dot.tl { top: 0; left: 0; }
+.slot-dot.tr { top: 0; right: 0; }
+.slot-dot.bl { bottom: 0; left: 0; }
+.slot-dot.br { bottom: 0; right: 0; }
+.slot-dot.learning, .tab-dot.learning { background: var(--orange); }
+.slot-dot.learned, .tab-dot.learned { background: var(--green); }
+/* status dot on each FR/FL/BL/BR tab of an F2L case */
+.slot-tabs > a { position: relative; }
+.tab-dot { position: absolute; top: 5px; right: 8px; width: 7px; height: 7px; border-radius: 50%; }
+
 /* ---- status editor ---- */
 .filter-row { display: flex; align-items: center; gap: 10px; }
 .filter-row .chips { flex: 1; min-width: 0; }

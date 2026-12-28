@@ -54,6 +54,15 @@ let cleanup = null;
 
 function route() {
   if (cleanup) { cleanup(); cleanup = null; }
+  if (renderedHash) scrollMemory.set(renderedHash, window.scrollY);
+  renderedHash = location.hash || '#/';
+  render();
+  // lists (library, set pages) come back where they were left
+  const view = renderedHash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  if (!view || view === 'set') window.scrollTo(0, scrollMemory.get(renderedHash) ?? 0);
+}
+
+function render() {
   const [path, query = ''] = location.hash.replace(/^#/, '').split('?');
   const params = new URLSearchParams(query);
   const parts = path.split('/').filter(Boolean).map((p) => { try { return decodeURIComponent(p); } catch { return p; } });
@@ -76,15 +85,19 @@ function route() {
 
 window.addEventListener('hashchange', route);
 
-function page(title, body, { back } = {}) {
+function page(title, body, { back, titleExtra = '' } = {}) {
   $app.innerHTML = `
     <header class="nav">
       ${back ? `<a class="back" href="${back.href}">${chevron('left')}${esc(back.label)}</a>` : '<span></span>'}
     </header>
-    <h1 class="large-title">${esc(title)}</h1>
+    <div class="title-row"><h1 class="large-title">${esc(title)}</h1>${titleExtra}</div>
     ${body}`;
   window.scrollTo(0, 0);
 }
+
+// Scroll position of each screen, so going back to a list returns to the same spot.
+const scrollMemory = new Map();
+let renderedHash = null;
 
 // ---- library ---------------------------------------------------------------
 
@@ -183,17 +196,11 @@ function renderNotation() {
 // ---- set (case grid) -------------------------------------------------------
 
 function renderSet(set, params) {
-  const angle = set === 'f2l' ? (params.get('angle') ?? 'FR') : null;
   const filter = params.get('filter') ?? 'all';
-  const items = itemsInSet(set).filter((i) => !angle || i.angle === angle)
-    .filter((i) => filter === 'all' || store.statusOf(i.key) === filter);
-  const q = (over) => {
-    const p = new URLSearchParams({ ...(angle ? { angle } : {}), filter, ...over });
-    return `#/set/${set}?${p}`;
-  };
-  const angleBar = angle ? `
-    <div class="segmented">${ANGLES.map((a) => `<a href="${q({ angle: a.id })}" class="${a.id === angle ? 'on' : ''}">${a.id}</a>`).join('')}</div>
-    <p class="muted center small">${angleLabel(angle)} slot</p>` : '';
+  // F2L: one card per case (all four slots); OLL/PLL: one card per case
+  const items = caseOrder(set, filter);
+  lastList[set] = `#/set/${set}?filter=${filter}`; // where a case page's back arrow returns to
+  const q = (over) => `#/set/${set}?${new URLSearchParams({ filter, ...over })}`;
   const filterBar = `
     <div class="filter-row">
       <div class="chips">${['all', 'new', 'learning', 'learned'].map((f) => `<a href="${q({ filter: f })}" class="chip ${f === filter ? 'on' : ''}">${f === 'all' ? 'All' : STATUS_LABEL[f]}</a>`).join('')}</div>
@@ -207,12 +214,35 @@ function renderSet(set, params) {
       <div class="grid">${inGroup.map(caseCard).join('')}</div>`;
   }).join('');
   page(SETS[set].title, `
-    ${angleBar}${filterBar}${groups || '<p class="empty">No cases match this filter.</p>'}
+    ${filterBar}${groups || '<p class="empty">No cases match this filter.</p>'}
     <a class="action-bar" href="#/train/${set}">Train ${SETS[set].title}${chevron('right')}</a>`,
   { back: { href: '#/', label: 'Algorithms' } });
 }
 
+// Where each slot's status dot sits on an F2L card, as the slots look from above.
+const SLOT_CORNER = { FL: 'bl', FR: 'br', BL: 'tl', BR: 'tr' };
+
+/** Case keys in list order (by group), optionally only those matching a status filter. */
+function caseOrder(set, filter = 'all') {
+  const matches = (c) => filter === 'all' || (set === 'f2l'
+    ? ANGLES.some((a) => store.statusOf(f2lKey(c.caseId, a.id)) === filter)
+    : store.statusOf(c.key) === filter);
+  return SETS[set].groups.flatMap((g) => casesInSet(set).filter((c) => c.group === g)).filter(matches);
+}
+
 function caseCard(item) {
+  if (item.set === 'f2l') {
+    // one card per F2L case; a dot in each corner shows that slot's status
+    const dots = ANGLES.map((a) => {
+      const st = store.statusOf(f2lKey(item.caseId, a.id));
+      return st === 'new' ? '' : `<span class="slot-dot ${SLOT_CORNER[a.id]} ${st}" title="${a.id}: ${STATUS_LABEL[st]}"></span>`;
+    }).join('');
+    return `
+      <a class="case-card" href="#/case/${f2lKey(item.caseId, lastAngle)}">
+        <div class="thumb">${diagram(item)}${dots}</div>
+        <div class="case-name">${esc(item.name)}</div>
+      </a>`;
+  }
   const st = store.statusOf(item.key);
   return `
     <a class="case-card" href="#/case/${item.key}">
@@ -224,14 +254,35 @@ function caseCard(item) {
     </a>`;
 }
 
+// Last list each set was viewed with (so back returns to it) and last F2L slot viewed.
+const lastList = {};
+let lastAngle = 'FR';
+
 // ---- case detail -----------------------------------------------------------
 
 function renderCase(item) {
   const custom = store.data.custom[item.key];
   const st = store.statusOf(item.key);
   const stats = store.statsFor(item.key);
+  if (item.angle) lastAngle = item.angle;
   const angleBar = item.angle ? `
-    <div class="segmented">${ANGLES.map((a) => `<a href="#/case/${f2lKey(item.caseId, a.id)}" class="${a.id === item.angle ? 'on' : ''}">${a.id}</a>`).join('')}</div>` : '';
+    <div class="segmented slot-tabs">${ANGLES.map((a) => {
+      const sst = store.statusOf(f2lKey(item.caseId, a.id));
+      return `<a href="#/case/${f2lKey(item.caseId, a.id)}" class="${a.id === item.angle ? 'on' : ''}">${a.id}${sst === 'new' ? '' : `<span class="tab-dot ${sst}"></span>`}</a>`;
+    }).join('')}</div>` : '';
+  // previous / next case in the list the user came from (same slot for F2L)
+  const listFilter = new URLSearchParams((lastList[item.set] ?? '').split('?')[1] ?? '').get('filter') ?? 'all';
+  let order = caseOrder(item.set, listFilter);
+  if (!order.some((c) => c.caseId === item.caseId)) order = caseOrder(item.set);
+  const pos = order.findIndex((c) => c.caseId === item.caseId);
+  const keyOf = (c) => (item.angle ? f2lKey(c.caseId, item.angle) : c.key);
+  const prev = order[pos - 1];
+  const next = order[pos + 1];
+  const caseNav = `
+    <span class="case-nav">
+      ${prev ? `<a class="nav-btn" href="#/case/${keyOf(prev)}" aria-label="Previous case">${chevron('left')}</a>` : `<span class="nav-btn off">${chevron('left')}</span>`}
+      ${next ? `<a class="nav-btn" href="#/case/${keyOf(next)}" aria-label="Next case">${chevron('right')}</a>` : `<span class="nav-btn off">${chevron('right')}</span>`}
+    </span>`;
   const main = algOf(item);
   // older saves kept a typed algorithm only as the main choice
   const mine = store.data.mine[item.key] ?? (custom && !item.algs.some((a) => sameAlg(a.alg, custom)) ? custom : null);
@@ -274,8 +325,8 @@ function renderCase(item) {
       </div>`;
   };
   const pencil = (id) => `<button class="grp-edit" data-grp-edit="${id}" aria-label="Edit grouping"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2l3 3L5.5 13.5 2 14l.5-3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>`;
-  const title = item.angle ? `${item.name} · ${angleLabel(item.angle)}` : item.name;
-  const backHref = `#/set/${item.set}${item.angle ? `?angle=${item.angle}` : ''}`;
+  const title = item.name; // the slot is shown by the FR/FL/BL/BR tabs
+  const backHref = lastList[item.set] ?? `#/set/${item.set}`;
 
   page(title, `
     ${angleBar}
@@ -332,7 +383,7 @@ function renderCase(item) {
     </div>
 
     <a class="button primary block" href="#/session/${item.set}?only=${encodeURIComponent(item.key)}">Drill this case</a>`,
-  { back: { href: backHref, label: SETS[item.set].title } });
+  { back: { href: backHref, label: SETS[item.set].title }, titleExtra: caseNav });
 
   $app.querySelectorAll('[data-status]').forEach((b) => b.addEventListener('click', () => {
     store.setStatus(item.key, b.dataset.status);
