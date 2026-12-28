@@ -32,6 +32,8 @@ Tests: open http://localhost:8080/tests/ (the title shows PASS or FAIL), or run 
 powershell -ExecutionPolicy Bypass -File tools/run-tests.ps1
 ```
 
+On Linux or macOS, `tools/run-tests.sh` starts its own server and runs the same tests in headless Chrome or Chromium.
+
 ## Deploy to GitHub Pages
 
 1. Push to the `main` branch.
