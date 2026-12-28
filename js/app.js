@@ -743,17 +743,17 @@ function renderSession(set, params) {
   if (!pool.length) { location.hash = `#/train/${set}`; return; }
   const { mode, randomAuf, holdMs } = store.data.settings;
   const recap = mode === 'recap' && !only;
-  let queue = recap ? shuffle([...pool]) : [];
+  const queue = recap ? shuffle([...pool]) : [];
   const total = pool.length;
-  const sessionTimes = [];
-  let current = null;
-  let auf = 0;
-  let timerState = 'idle'; // idle | holding | ready | running | done
+  const PAUSE_MS = 1000; // time stays on screen this long before the next case
+  // Every case shown this session, in order: { item, auf, scramble, ms }. ms is null when not solved.
+  const history = [];
+  let pos = -1;
+  let timerState = 'idle'; // idle | holding | ready | running | done (paused after a solve) | review (has a time)
   let start = 0;
   let holdTimer = null;
+  let advanceTimer = null;
   let raf = null;
-  let lastKey = null;
-  let scrambleToken = 0;
   if (set === 'f2l') warmUp();
 
   $app.innerHTML = `
@@ -765,12 +765,16 @@ function renderSession(set, params) {
       <div class="scramble" id="scramble"></div>
       <div class="timer-pad" id="pad">
         <div class="timer" id="timer">0.00</div>
-        <div class="muted small" id="hint">Hold, then release to start</div>
+        <div class="muted small" id="hint"></div>
       </div>
       <div class="result" id="result" hidden></div>
       <div class="session-foot">
-        <button class="button plain" id="peek">Show case</button>
-        <div class="muted small" id="session-stats"></div>
+        <button class="nav-arrow" id="prev" aria-label="Previous case">${chevron('left')}</button>
+        <div class="session-mid">
+          <button class="button plain" id="peek">Show case</button>
+          <div class="muted small" id="session-stats"></div>
+        </div>
+        <button class="nav-arrow" id="fwd" aria-label="Next case">${chevron('right')}</button>
       </div>
     </div>`;
 
@@ -778,40 +782,71 @@ function renderSession(set, params) {
   const $timer = $app.querySelector('#timer');
   const $hint = $app.querySelector('#hint');
   const $result = $app.querySelector('#result');
+  const $scramble = $app.querySelector('#scramble');
+  const entry = () => history[pos];
 
-  function next() {
+  /** Adds a new case to the history; false when a recap has no cases left. */
+  function addCase() {
+    let item;
     if (recap) {
-      if (!queue.length) return finish();
-      current = ITEM_BY_KEY[queue.pop()];
+      if (!queue.length) return false;
+      item = ITEM_BY_KEY[queue.pop()];
     } else {
+      const lastKey = history.at(-1)?.item.key;
       const choices = pool.length > 1 ? pool.filter((k) => k !== lastKey) : pool;
-      current = ITEM_BY_KEY[choices[Math.floor(Math.random() * choices.length)]];
+      item = ITEM_BY_KEY[choices[Math.floor(Math.random() * choices.length)]];
     }
-    lastKey = current.key;
-    auf = randomAuf && set !== 'f2l' ? Math.floor(Math.random() * 4) : 0;
-    const $scramble = $app.querySelector('#scramble');
+    const e = { item, auf: randomAuf && set !== 'f2l' ? Math.floor(Math.random() * 4) : 0, scramble: null, ms: null };
     if (set === 'f2l') {
       // random-state scramble that doesn't reveal the case; setup moves if the solver isn't available
-      const item = current;
-      const token = ++scrambleToken;
-      $scramble.textContent = 'Generating scramble…';
-      $scramble.classList.add('loading');
       f2lScramble(item).then((s) => {
-        if (token !== scrambleToken) return; // moved on to another case
-        $scramble.classList.remove('loading');
-        $scramble.textContent = s ?? scrambleFor(item);
+        e.scramble = s ?? scrambleFor(item);
+        if (entry() === e) showScramble();
       });
     } else {
-      $scramble.classList.remove('loading');
-      $scramble.textContent = scrambleFor(current, auf);
+      e.scramble = scrambleFor(item, e.auf);
     }
-    $app.querySelector('#progress').textContent = recap ? `${total - queue.length}/${total}` : `${total} in pool`;
-    $result.hidden = true;
-    syncPeek();
-    $timer.textContent = '0.00';
-    timerState = 'idle';
+    history.push(e);
+    return true;
+  }
+
+  function showScramble() {
+    const { scramble } = entry();
+    $scramble.classList.toggle('loading', !scramble);
+    $scramble.textContent = scramble ?? 'Generating scramble…';
+  }
+
+  /** Shows history[i]: a past solve opens with its time and case card. */
+  function show(i) {
+    clearTimeout(advanceTimer);
+    pos = i;
+    const e = entry();
+    showScramble();
+    $app.querySelector('#progress').textContent = recap ? `${pos + 1}/${total}` : `${total} in pool`;
+    $app.querySelector('#prev').disabled = pos === 0;
     $pad.className = 'timer-pad';
-    $hint.textContent = 'Hold, then release to start';
+    if (e.ms != null) {
+      timerState = 'review';
+      $timer.textContent = fmt(e.ms);
+      $hint.textContent = '';
+      showResult();
+    } else {
+      timerState = 'idle';
+      $timer.textContent = '0.00';
+      $hint.textContent = 'Hold, then release to start';
+      $result.hidden = true;
+      syncPeek();
+    }
+  }
+
+  function forward() {
+    if (pos < history.length - 1) show(pos + 1);
+    else if (addCase()) show(history.length - 1);
+    else finish();
+  }
+
+  function back() {
+    if (pos > 0 && timerState !== 'running') show(pos - 1);
   }
 
   // "Show case" opens the case card; while it is open the button reads "Hide case".
@@ -819,42 +854,38 @@ function renderSession(set, params) {
     $app.querySelector('#peek').textContent = $result.hidden ? 'Show case' : 'Hide case';
   }
 
-  function showResult(ms) {
-    const stats = store.statsFor(current.key);
+  function showResult() {
+    const { item, auf, ms } = entry();
+    const stats = store.statsFor(item.key);
     $result.hidden = false;
     syncPeek();
     $result.innerHTML = `
-      <div class="result-diagram">${diagram(current)}</div>
+      <div class="result-diagram">${diagram(item)}</div>
       <div class="result-info">
-        <div class="case-name">${esc(current.name)}${current.angle ? ` · ${current.angle}` : ''}${current.nickname ? ` <span class="muted">${esc(current.nickname)}</span>` : ''}</div>
+        <div class="case-name">${esc(item.name)}${item.angle ? ` · ${item.angle}` : ''}${item.nickname ? ` <span class="muted">${esc(item.nickname)}</span>` : ''}</div>
         ${auf ? `<div class="muted small">Do ${aufMoves(4 - auf)} first, then:</div>` : ''}
-        <div class="alg">${esc(shownAlg(current))}</div>
+        <div class="alg">${esc(shownAlg(item))}</div>
         <div class="muted small">${ms != null ? `This: ${fmt(ms)} · ` : ''}Avg5: ${fmt(stats?.avg)} · Best: ${fmt(stats?.best)}</div>
-        <div class="row">
-          ${ms != null ? '<button class="button plain" id="drop">Delete time</button>' : ''}
-          <button class="button" id="next">Next</button>
-        </div>
+        ${ms != null ? '<div class="row"><button class="button plain" id="drop">Delete time</button></div>' : ''}
       </div>`;
-    $result.querySelector('#next').addEventListener('click', next);
     $result.querySelector('#drop')?.addEventListener('click', () => {
-      const list = store.data.times[current.key];
-      list?.pop();
-      sessionTimes.pop();
-      store.save();
+      // Deleting makes the case unsolved, as if it was skipped: it can be redone or left.
+      store.removeTime(item.key, entry().ms);
+      entry().ms = null;
       updateSessionStats();
-      showResult(null);
+      show(pos);
     });
   }
 
   function updateSessionStats() {
-    const n = sessionTimes.length;
-    const mean = n ? sessionTimes.reduce((a, b) => a + b, 0) / n : null;
-    $app.querySelector('#session-stats').textContent = n ? `${n} solves · mean ${fmt(mean)}` : '';
+    const times = history.filter((e) => e.ms != null).map((e) => e.ms);
+    const mean = times.length ? times.reduce((a, b) => a + b, 0) / times.length : null;
+    $app.querySelector('#session-stats').textContent = times.length ? `${times.length} solves · mean ${fmt(mean)}` : '';
   }
 
   function finish() {
-    const n = sessionTimes.length;
-    const mean = n ? sessionTimes.reduce((a, b) => a + b, 0) / n : null;
+    const times = history.filter((e) => e.ms != null).map((e) => e.ms);
+    const mean = times.length ? times.reduce((a, b) => a + b, 0) / times.length : null;
     $app.querySelector('.session').innerHTML = `
       <h1 class="large-title">Recap done</h1>
       <div class="card stats-row">
@@ -873,19 +904,19 @@ function renderSession(set, params) {
 
   function press() {
     if (timerState === 'running') {
-      const ms = performance.now() - start;
+      const ms = Math.round(performance.now() - start);
       cancelAnimationFrame(raf);
       $timer.textContent = fmt(ms);
       timerState = 'done';
       $pad.className = 'timer-pad';
-      $hint.textContent = 'Hold for the next case';
-      store.addTime(current.key, ms);
-      sessionTimes.push(ms);
+      $hint.textContent = '';
+      entry().ms = ms;
+      store.addTime(entry().item.key, ms);
       updateSessionStats();
-      showResult(ms);
+      advanceTimer = setTimeout(forward, PAUSE_MS);
       return;
     }
-    if (timerState === 'done') next();
+    if (timerState !== 'idle') return; // paused after a solve, or reviewing a solved case
     timerState = 'holding';
     $pad.className = 'timer-pad holding';
     holdTimer = setTimeout(() => {
@@ -919,23 +950,23 @@ function renderSession(set, params) {
   $pad.addEventListener('pointercancel', onUp);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
+  $app.querySelector('#prev').addEventListener('click', back);
+  $app.querySelector('#fwd').addEventListener('click', () => { if (timerState !== 'running') forward(); });
   $app.querySelector('#peek').addEventListener('click', () => {
     if (timerState === 'running') return;
-    if ($result.hidden) {
-      showResult(null);
-    } else {
-      $result.hidden = true;
-      syncPeek();
-    }
+    if ($result.hidden) showResult();
+    else { $result.hidden = true; syncPeek(); }
   });
 
   cleanup = () => {
     cancelAnimationFrame(raf);
     clearTimeout(holdTimer);
+    clearTimeout(advanceTimer);
     window.removeEventListener('keydown', onKeyDown);
     window.removeEventListener('keyup', onKeyUp);
   };
-  next();
+  updateSessionStats();
+  forward();
 }
 
 // ---- settings --------------------------------------------------------------
