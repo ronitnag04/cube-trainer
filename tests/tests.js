@@ -172,15 +172,21 @@ check('checkAlg accepts standard F2L alg', checkAlg(ITEMS[0], ITEMS[0].alg).ok);
   check('F2L algs from CubeSkills keep their groupings',
     itemsInSet('f2l').some((i) => i.algs.some((a) => a.alg.includes('(') && a.sources.includes('CubeSkills'))));
 }
-// a grouping may split a double move into two quarter turns the same way
+// a grouping may rewrite each run of same-layer turns, as long as its total turn is the same
 {
   const base = "U L' U L2 F' L' F L' U L";
-  check('Grouping may split a double move (L2 as L L or L\' L\')',
+  const oll22 = "R U2 (R2' U') (R2 U') (R2' U') U' R";
+  check('Grouping may split, merge or re-sign same-layer turns',
     isGroupingOf("U (L' U L) (L F' L' F) (L' U L)", base) && isGroupingOf("U L' U L' L' F' L' F L' U L", base)
-    && isGroupingOf(base, base) && isGroupingOf("(R U R' U') (R' F R2') (U' R' U') (R U R' F')", "R U R' U' R' F R2 U' R' U' R U R' F'"));
+    && isGroupingOf("U L' U L2' F' L' F L' U L", base) && isGroupingOf(base, base)
+    && isGroupingOf("R U2 (R2' U') (R2 U') (R2' U2') R", oll22) && isGroupingOf("R U U (R2 U') (R2' U') (R2 U') U' R", oll22)
+    && isGroupingOf("R U2 R2' U' R2 U' R2' U2 R", oll22) && isGroupingOf("U L' U L2 F F' F' L' F L' U L", base)
+    && isGroupingOf("(R U R' U') (R' F R2') (U' R' U') (R U R' F')", "R U R' U' R' F R2 U' R' U' R U R' F'"));
   check('Grouping rejects other move changes',
     !isGroupingOf("U L' U L L' F' L' F L' U L", base) && !isGroupingOf("U L' U L L L F' L' F L' U L", base)
-    && !isGroupingOf("U L' U F' L' F L' U L", base) && !isGroupingOf("U L' U L2 F' L' F L' U L U", base) && !isGroupingOf('Q', base));
+    && !isGroupingOf("U L' U F' L' F L' U L", base) && !isGroupingOf("U L' U L2 F' L' F L' U L U", base)
+    && !isGroupingOf("U L' U L2 D D' F' L' F L' U L", base) && !isGroupingOf("U L' L U L2 F' L' F L' U L", base)
+    && !isGroupingOf("R U2 (R2' U') (R2 U') (R2' U') U R", oll22) && !isGroupingOf('Q', base));
 }
 check('checkAlg rejects wrong alg', !checkAlg(ITEMS[0], "R U R'").ok);
 check('checkAlg reports bad notation', !checkAlg(ITEMS[0], 'Q').ok);

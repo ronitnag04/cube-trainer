@@ -483,7 +483,7 @@ function groupingError(text, base) {
   }
   if (depth) return 'A ( is missing its ).';
   try { parseAlg(text); } catch (e) { return e.message; }
-  if (!isGroupingOf(text, base)) return 'Only brackets can change here, and a double move can be split (L2 as L L). To use different moves, add your own algorithm below.';
+  if (!isGroupingOf(text, base)) return 'Only brackets, and how turns of the same layer are written (L2 as L L, U\' U\' as U2), can change here. To use different moves, add your own algorithm below.';
   return null;
 }
 
