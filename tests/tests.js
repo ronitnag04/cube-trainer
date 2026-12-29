@@ -176,15 +176,16 @@ check('checkAlg accepts standard F2L alg', checkAlg(ITEMS[0], ITEMS[0].alg).ok);
 {
   const base = "U L' U L2 F' L' F L' U L";
   const oll22 = "R U2 (R2' U') (R2 U') (R2' U') U' R";
-  check('Grouping may split, merge or re-sign same-layer turns',
+  check('Grouping may split, merge or re-sign double moves',
     isGroupingOf("U (L' U L) (L F' L' F) (L' U L)", base) && isGroupingOf("U L' U L' L' F' L' F L' U L", base)
     && isGroupingOf("U L' U L2' F' L' F L' U L", base) && isGroupingOf(base, base)
     && isGroupingOf("R U2 (R2' U') (R2 U') (R2' U2') R", oll22) && isGroupingOf("R U U (R2 U') (R2' U') (R2 U') U' R", oll22)
-    && isGroupingOf("R U2 R2' U' R2 U' R2' U2 R", oll22) && isGroupingOf("U L' U L2 F F' F' L' F L' U L", base)
+    && isGroupingOf("R U2 R2' U' R2 U' R2' U2 R", oll22)
     && isGroupingOf("(R U R' U') (R' F R2') (U' R' U') (R U R' F')", "R U R' U' R' F R2 U' R' U' R U R' F'"));
   check('Grouping rejects other move changes',
     !isGroupingOf("U L' U L L' F' L' F L' U L", base) && !isGroupingOf("U L' U L L L F' L' F L' U L", base)
     && !isGroupingOf("U L' U F' L' F L' U L", base) && !isGroupingOf("U L' U L2 F' L' F L' U L U", base)
+    && !isGroupingOf("U L' U L2 F F' F' L' F L' U L", base) && !isGroupingOf("U L' U L L2 L F' L' F L' U L", base)
     && !isGroupingOf("U L' U L2 D D' F' L' F L' U L", base) && !isGroupingOf("U L' L U L2 F' L' F L' U L", base)
     && !isGroupingOf("R U2 (R2' U') (R2 U') (R2' U') U R", oll22) && !isGroupingOf('Q', base));
 }

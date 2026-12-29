@@ -26,7 +26,7 @@ This file is for an AI agent (or a new developer) picking up work on this repo. 
 - **Slot order everywhere: FR, FL, BL, BR** (`ANGLES` in `js/angles.js`).
 - **F2L diagram:** a 3D cube as held, seen from the front-right. The camera is turned **30°** from straight-on toward the right face and tilted **25°** down onto the top face (`TURN`/`TILT` in `js/render.js` and `js/anim.js`). There are no floating "ghost" faces. Last-layer pieces are greyed out; the pair and the solved F2L pieces show colour.
 - **OLL/PLL diagram:** a top view with side stickers.
-- Notation: standard WCA plus wide moves (`r`, or `Rw`), slices (`M E S`) and rotations (`x y z`). `( )` brackets are **grouping only**; they never change an algorithm's identity. A grouping may also rewrite each run of consecutive turns of one layer, as long as the run's total turn is the same (`L2` = `L2'` = `L L` = `L' L'`, `U' U'` = `U2`). Runs must stay in order, so a run that cancels out (`D D'`) can't be inserted. Checked by `isGroupingOf` in `js/cases.js`.
+- Notation: standard WCA plus wide moves (`r`, or `Rw`), slices (`M E S`) and rotations (`x y z`). `( )` brackets are **grouping only**; they never change an algorithm's identity. A grouping may also rewrite a double move or a pair of same-direction quarter turns of one layer: `L2` = `L2'` = `L L` = `L' L'`, and `U' U'` = `U2`. Other rewrites (`F F' F'` for `F'`, inserting `D D'`) and reordering are rejected. Checked by `isGroupingOf` in `js/cases.js`.
 
 ## Architecture
 

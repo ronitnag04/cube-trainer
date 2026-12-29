@@ -21,31 +21,32 @@ export function normAlg(text) {
 }
 export const sameAlg = (a, b) => a != null && b != null && normAlg(a) === normAlg(b);
 
-/**
- * Consecutive turns of the same layer merged into one: [{ f, n }] with n = 0..3
- * (0 when they cancel out, for example R R').
- */
+/** Consecutive turns of the same layer: [{ f, turns: [n, ...], n: total 0..3 }]. */
 function layerRuns(moves) {
   const runs = [];
   for (const { f, n } of moves) {
     const last = runs.at(-1);
-    if (last && last.f === f) last.n = (last.n + n) % 4;
-    else runs.push({ f, n: n % 4 });
+    if (last && last.f === f) { last.turns.push(n); last.n = (last.n + n) % 4; }
+    else runs.push({ f, turns: [n], n: n % 4 });
   }
   return runs;
 }
 
+/** A natural way to write one run: a single move, or two quarter turns the same way (L L, L' L'). */
+const naturalRun = (t) => t.length === 1 || (t.length === 2 && t[0] === t[1] && (t[0] === 1 || t[0] === 3));
+
 /**
- * Whether `text` is a way of writing `base`. Brackets and spacing are free, and so is
- * how each run of turns of one layer is written, as long as it turns that layer by the
- * same total: L2 = L2' = L L = L' L', U' U' = U2, R2 U' U' = R2 U2. Runs still have to
- * come in the same order, so a run that cancels out (D D') can't be inserted.
+ * Whether `text` is a way of writing `base`. Brackets and spacing are free, and each run
+ * of turns of one layer may be rewritten as long as it turns that layer by the same total
+ * and is written naturally: a half turn as L2, L2', L L or L' L'; U' U' as U2 or U2'.
+ * Runs must stay in the same order. A run written exactly as in `base` is always fine.
  * Unparsable text is never a grouping.
  */
 export function isGroupingOf(text, base) {
   let a, b;
   try { a = layerRuns(parseAlg(text)); b = layerRuns(parseAlg(base)); } catch { return false; }
-  return a.length === b.length && a.every((r, i) => r.f === b[i].f && r.n === b[i].n);
+  return a.length === b.length && a.every((r, i) => r.f === b[i].f && r.n === b[i].n
+    && (naturalRun(r.turns) || r.turns.join() === b[i].turns.join()));
 }
 
 /** Algorithm metadata, shown when the alternates list is open. */
