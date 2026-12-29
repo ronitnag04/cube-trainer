@@ -26,7 +26,7 @@ This file is for an AI agent (or a new developer) picking up work on this repo. 
 - **Slot order everywhere: FR, FL, BL, BR** (`ANGLES` in `js/angles.js`).
 - **F2L diagram:** a 3D cube as held, seen from the front-right. The camera is turned **30°** from straight-on toward the right face and tilted **25°** down onto the top face (`TURN`/`TILT` in `js/render.js` and `js/anim.js`). There are no floating "ghost" faces. Last-layer pieces are greyed out; the pair and the solved F2L pieces show colour.
 - **OLL/PLL diagram:** a top view with side stickers.
-- Notation: standard WCA plus wide moves (`r`, or `Rw`), slices (`M E S`) and rotations (`x y z`). `( )` brackets are **grouping only**; they never change an algorithm's identity. A grouping may also split a double move into two quarter turns the same way (`L2` as `L L` or `L' L'`), checked by `isGroupingOf` in `js/cases.js`.
+- Notation: standard WCA plus wide moves (`r`, or `Rw`), slices (`M E S`) and rotations (`x y z`). `( )` brackets are **grouping only**; they never change an algorithm's identity. A grouping may also rewrite a double move or a pair of same-direction quarter turns of one layer: `L2` = `L2'` = `L L` = `L' L'`, and `U' U'` = `U2`. Other rewrites (`F F' F'` for `F'`, inserting `D D'`) and reordering are rejected. Checked by `isGroupingOf` in `js/cases.js`.
 
 ## Architecture
 
@@ -59,7 +59,7 @@ tools/                 dev server, test runner, F2L data pipeline, icon generato
 - **Case state:** `caseState(item)` = solved cube with `invert(toFaceMoves(main alg))` applied, always in the fixed frame (white down, blue front). Diagrams and checks use it.
 - **Algorithm identity** = `normAlg(text)` (parsed and re-serialized, so brackets and spacing are ignored). Always compare with `sameAlg`, never `===`.
 - **Main algorithm:** `store.custom[key]` overrides `item.alg`. Choosing the listed default clears the override. `algOf(item)` resolves it; `displayAlg`/`shownAlg` apply the chosen grouping.
-- **Groupings:** `store.groupings[itemKey][normAlg] = { options: [...], selected }`. Each algorithm row on the case page (main and alternates) has a pencil that opens an inline editor (only brackets may change, and double moves may be split), plus indented sub-rows to pick or delete a grouping.
+- **Groupings:** `store.groupings[itemKey][normAlg] = { options: [...], selected }`. Each algorithm row on the case page (main and alternates) has a pencil that opens an inline editor (only brackets, and how each run of same-layer turns is written, may change), plus indented sub-rows to pick or delete a grouping.
 - **My algorithm:** `store.mine[key]`. If it is a grouping of a listed algorithm (`isGroupingOf`), it is saved as a grouping of that algorithm instead.
 - **Setup scramble vs practice scramble:** `scrambleFor()` is the plain inverse (the case page "Setup" card, and OLL/PLL practice). F2L practice uses `f2lScramble()`, which needs the solver in the worker (a few seconds of table building; `warmUp()` is called on the Train screen). It falls back to `scrambleFor()` if the solver fails.
   - **Ordering pitfall (already fixed):** scrambles must be `invertAlg(toFaceMoves(alg))`, never `toFaceMoves(invertAlg(alg))`. Moves after a `y` are relative to the rotated cube.

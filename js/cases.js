@@ -21,22 +21,32 @@ export function normAlg(text) {
 }
 export const sameAlg = (a, b) => a != null && b != null && normAlg(a) === normAlg(b);
 
+/** Consecutive turns of the same layer: [{ f, turns: [n, ...], n: total 0..3 }]. */
+function layerRuns(moves) {
+  const runs = [];
+  for (const { f, n } of moves) {
+    const last = runs.at(-1);
+    if (last && last.f === f) { last.turns.push(n); last.n = (last.n + n) % 4; }
+    else runs.push({ f, turns: [n], n: n % 4 });
+  }
+  return runs;
+}
+
+/** A natural way to write one run: a single move, or two quarter turns the same way (L L, L' L'). */
+const naturalRun = (t) => t.length === 1 || (t.length === 2 && t[0] === t[1] && (t[0] === 1 || t[0] === 3));
+
 /**
- * Whether `text` is a way of writing `base`: the same moves, except that a double
- * move may be split into two quarter turns the same way (L2 as L L or L' L').
+ * Whether `text` is a way of writing `base`. Brackets and spacing are free, and each run
+ * of turns of one layer may be rewritten as long as it turns that layer by the same total
+ * and is written naturally: a half turn as L2, L2', L L or L' L'; U' U' as U2 or U2'.
+ * Runs must stay in the same order. A run written exactly as in `base` is always fine.
  * Unparsable text is never a grouping.
  */
 export function isGroupingOf(text, base) {
   let a, b;
-  try { a = parseAlg(text); b = parseAlg(base); } catch { return false; }
-  let j = 0;
-  for (const m of b) {
-    const t = a[j], u = a[j + 1];
-    if (t && t.f === m.f && t.n === m.n) j += 1;
-    else if (m.n === 2 && t && u && t.f === m.f && u.f === m.f && t.n === u.n && (t.n === 1 || t.n === 3)) j += 2;
-    else return false;
-  }
-  return j === a.length;
+  try { a = layerRuns(parseAlg(text)); b = layerRuns(parseAlg(base)); } catch { return false; }
+  return a.length === b.length && a.every((r, i) => r.f === b[i].f && r.n === b[i].n
+    && (naturalRun(r.turns) || r.turns.join() === b[i].turns.join()));
 }
 
 /** Algorithm metadata, shown when the alternates list is open. */
