@@ -66,18 +66,23 @@ function randomLastLayer() {
 const isF2LPiece = (s) => Number(s.id.split(',')[1]) <= 0;
 const f2lSig = (state) => state.filter(isF2LPiece).map((s) => `${s.id}|${s.p}|${s.n}`).sort().join(';');
 
-/** Does `scramble` set up exactly the displayed case on the first two layers? */
-export function setsUpCase(item, scramble) {
+// `auf` (0-3) turns the top layer after the case is set up, so the pair is not
+// lined up with its slot. The solver has to undo it with U turns before the case.
+const AUF_TURN = ['', 'U', 'U2', "U'"].map(parseAlg);
+
+/** Does `scramble` set up the displayed case, with the top layer turned by `auf`, on the first two layers? */
+export function setsUpCase(item, scramble, auf = 0) {
   try {
-    return f2lSig(applyAlg(solvedCube(), parseAlg(scramble))) === f2lSig(caseState(item));
+    return f2lSig(applyAlg(solvedCube(), parseAlg(scramble)))
+      === f2lSig(applyAlg(caseState(item), AUF_TURN[auf]));
   } catch {
     return false;
   }
 }
 
-function targetState(item) {
+function targetState(item, auf) {
   const setup = invertAlg(toFaceMoves(parseAlg(item.alg)));
-  return applyAlg(applyAlg(solvedCube(), randomLastLayer()), setup);
+  return applyAlg(applyAlg(applyAlg(solvedCube(), randomLastLayer()), setup), AUF_TURN[auf]);
 }
 
 // ---- worker ------------------------------------------------------------------
@@ -125,16 +130,17 @@ const withTimeout = (promise, ms) => Promise.race([
 ]);
 
 /**
- * A random-state F2L scramble for `item`, or null if the solver is unavailable
- * (the caller then falls back to the plain setup moves).
+ * A random-state F2L scramble for `item` with the top layer turned by `auf`,
+ * or null if the solver is unavailable (the caller then falls back to the
+ * plain setup moves).
  */
-export async function f2lScramble(item, { timeoutMs = 20000 } = {}) {
+export async function f2lScramble(item, { timeoutMs = 20000, auf = 0 } = {}) {
   try {
     if (!(await withTimeout(warmUp() ?? Promise.resolve(false), timeoutMs))) return null;
     for (let attempt = 0; attempt < 3; attempt++) {
-      const solution = await withTimeout(solve(facelets(targetState(item))), timeoutMs);
+      const solution = await withTimeout(solve(facelets(targetState(item, auf))), timeoutMs);
       const scramble = algToString(simplify(invertAlg(parseAlg(solution))));
-      if (setsUpCase(item, scramble)) return scramble;
+      if (setsUpCase(item, scramble, auf)) return scramble;
     }
   } catch {
     // fall through to null

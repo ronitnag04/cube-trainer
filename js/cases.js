@@ -49,13 +49,30 @@ export function isGroupingOf(text, base) {
     && (naturalRun(r.turns) || r.turns.join() === b[i].turns.join()));
 }
 
+/**
+ * Splits off the turns an algorithm starts with that only line the cube up: U turns and
+ * y rotations. `lead` + `rest` is always the original text. For OLL and PLL these are
+ * not real moves (the cube can be in any U orientation, so you turn or rotate to match).
+ */
+export function leadingSetup(text) {
+  const lead = /^(?:[\s(]*[Uy](?:2'|2|')?(?=[\s()]|$))+/.exec(text)?.[0] ?? '';
+  return { lead, rest: text.slice(lead.length) };
+}
+
+/** Sets whose leading U / y turns are shown greyed out and not counted. */
+export const hasSetupMoves = (set) => set === 'oll' || set === 'pll';
+
 /** Algorithm metadata, shown when the alternates list is open. */
-export function describe(alg, extra = {}) {
+export function describe(alg, extra = {}, set = null) {
   const moves = parseAlg(alg);
+  // OLL/PLL: leading U turns and y rotations are not counted as moves or rotations
+  const lead = hasSetupMoves(set) ? parseAlg(leadingSetup(alg).lead) : [];
+  const leadTurns = lead.filter((m) => m.f === 'U').length;
+  const leadRotations = lead.filter((m) => m.f === 'y').length;
   return {
     alg,
-    moves: moves.filter((m) => !'xyz'.includes(m.f)).length,
-    rotations: moves.filter((m) => 'xyz'.includes(m.f)).length,
+    moves: moves.filter((m) => !'xyz'.includes(m.f)).length - leadTurns,
+    rotations: moves.filter((m) => 'xyz'.includes(m.f)).length - leadRotations,
     wide: moves.filter((m) => 'du'.includes(m.f)).length,
     sources: [],
     votes: 0,
@@ -71,7 +88,7 @@ export function describe(alg, extra = {}) {
 function makeItem(set, c, angle) {
   const list = angle
     ? c.algs[angle].map((a) => describe(a.alg, { sources: a.sources, votes: a.votes }))
-    : (c.algs ?? [c.alg]).map((a) => describe(a, { sources: ['SpeedCubeDB'] }));
+    : (c.algs ?? [c.alg]).map((a) => describe(a, { sources: ['SpeedCubeDB'] }, set));
   return {
     key: angle ? `f2l:${c.id}:${angle}` : `${set}:${c.id}`,
     set,

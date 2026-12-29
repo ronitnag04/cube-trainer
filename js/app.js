@@ -1,4 +1,4 @@
-import { SETS, ITEMS, ITEM_BY_KEY, itemsInSet, casesInSet, f2lKey, scrambleFor, checkAlg, aufMoves, describe, sameAlg, normAlg, isGroupingOf } from './cases.js';
+import { SETS, ITEMS, ITEM_BY_KEY, itemsInSet, casesInSet, f2lKey, scrambleFor, checkAlg, aufMoves, describe, sameAlg, normAlg, isGroupingOf, leadingSetup, hasSetupMoves } from './cases.js';
 import { parseAlg } from './cube.js';
 import { ANGLES } from './angles.js';
 import { diagram } from './render.js';
@@ -21,6 +21,16 @@ const algOf = (item) => {
   const mine = store.data.mine[item.key];
   return [mine, ...item.algs.map((a) => a.alg)].find((a) => sameAlg(a, chosen)) ?? chosen;
 };
+
+/**
+ * Algorithm text as HTML. For OLL/PLL, a leading U turn or y rotation is greyed out:
+ * it only lines the cube up and isn't counted as a move.
+ */
+function algHtml(set, text) {
+  if (!hasSetupMoves(set)) return esc(text);
+  const { lead, rest } = leadingSetup(text);
+  return lead ? `<span class="lead">${esc(lead)}</span>${esc(rest)}` : esc(rest);
+}
 
 /** How an algorithm is shown: the user's chosen ( ) grouping, else the listed text. */
 const displayAlg = (item, alg) => store.data.groupings[item.key]?.[normAlg(alg)]?.selected ?? alg;
@@ -250,7 +260,7 @@ function caseCard(item) {
       ${diagram(item)}
       <div class="case-name">${esc(item.name)}</div>
       ${item.nickname ? `<div class="muted small">${esc(item.nickname)}</div>` : ''}
-      <div class="alg small">${esc(shownAlg(item))}</div>
+      <div class="alg small">${algHtml(item.set, shownAlg(item))}</div>
     </a>`;
 }
 
@@ -287,7 +297,7 @@ function renderCase(item) {
   // older saves kept a typed algorithm only as the main choice
   const mine = store.data.mine[item.key] ?? (custom && !item.algs.some((a) => sameAlg(a.alg, custom)) ? custom : null);
   let mineInfo = null;
-  if (mine) { try { mineInfo = describe(mine, { sources: ['My algorithm'], mine: true }); } catch { /* unparsable old save */ } }
+  if (mine) { try { mineInfo = describe(mine, { sources: ['My algorithm'], mine: true }, item.set); } catch { /* unparsable old save */ } }
   const options = [
     ...(mineInfo && !item.algs.some((a) => sameAlg(a.alg, mine)) ? [mineInfo] : []),
     ...item.algs,
@@ -313,7 +323,7 @@ function renderCase(item) {
         ${opts.length > 1 ? opts.map((g, k) => `
           <div class="grp-row">
             <button class="grp-opt ${g.text === shown ? 'on' : ''}" data-grp="${id}:${k}" aria-pressed="${g.text === shown}">
-              <span class="alg">${esc(g.text)}</span>${g.text === shown ? '<span class="grp-check" aria-label="in use">✓</span>' : ''}
+              <span class="alg">${algHtml(item.set, g.text)}</span>${g.text === shown ? '<span class="grp-check" aria-label="in use">✓</span>' : ''}
             </button>
             ${g.original ? '<span class="grp-del-space"></span>' : `<button class="grp-del" data-grp-del="${id}:${k}" aria-label="Delete grouping">×</button>`}
           </div>`).join('') : ''}
@@ -338,7 +348,7 @@ function renderCase(item) {
     <h2 class="section">Algorithm</h2>
     <div class="card alg-card">
       <button class="main-alg" id="toggle-alts" aria-expanded="${open}">
-        <span class="alg big">${esc(mainShown)}</span>
+        <span class="alg big">${algHtml(item.set, mainShown)}</span>
         <span class="more">${alts.length ? `${alts.length} more` : 'Add'} ${chevron(open ? 'up' : 'down')}</span>
       </button>
       <div class="alts" ${open ? '' : 'hidden'}>
@@ -350,7 +360,7 @@ function renderCase(item) {
           <div class="alt-row" data-i="${i}">
             <div class="alt-head">
               <button class="alt-pick" data-pick="${i}">
-                <span class="alg">${esc(displayAlg(item, o.alg))}</span>
+                <span class="alg">${algHtml(item.set, displayAlg(item, o.alg))}</span>
                 <span class="alt-meta">${algMeta(o)}</span>
               </button>
               ${pencil(i)}
@@ -800,11 +810,11 @@ function renderSession(set, params) {
       const choices = pool.length > 1 ? pool.filter((k) => k !== lastKey) : pool;
       item = ITEM_BY_KEY[choices[Math.floor(Math.random() * choices.length)]];
     }
-    const e = { item, auf: randomAuf && set !== 'f2l' ? Math.floor(Math.random() * 4) : 0, scramble: null, ms: null };
+    const e = { item, auf: randomAuf ? Math.floor(Math.random() * 4) : 0, scramble: null, ms: null };
     if (set === 'f2l') {
       // random-state scramble that doesn't reveal the case; setup moves if the solver isn't available
-      f2lScramble(item).then((s) => {
-        e.scramble = s ?? scrambleFor(item);
+      f2lScramble(item, { auf: e.auf }).then((s) => {
+        e.scramble = s ?? scrambleFor(item, e.auf);
         if (entry() === e) showScramble();
       });
     } else {
@@ -898,7 +908,7 @@ function renderSession(set, params) {
       <div class="result-info">
         <div class="case-name">${esc(item.name)}${item.angle ? ` · ${item.angle}` : ''}${item.nickname ? ` <span class="muted">${esc(item.nickname)}</span>` : ''}</div>
         ${auf ? `<div class="muted small">Do ${aufMoves(4 - auf)} first, then:</div>` : ''}
-        <div class="alg">${esc(shownAlg(item))}</div>
+        <div class="alg">${algHtml(item.set, shownAlg(item))}</div>
         <div class="muted small">${ms != null ? `This: ${fmt(ms)} · ` : ''}Avg5: ${fmt(stats?.avg)} · Best: ${fmt(stats?.best)}</div>
         ${ms != null ? '<div class="row"><button class="button plain" id="drop">Delete time</button></div>' : ''}
       </div>`;
@@ -1010,7 +1020,7 @@ function renderSettings() {
   page('Settings', `
     <h2 class="section">Trainer</h2>
     <div class="card">
-      <label class="toggle-row">Random top-layer turn (OLL/PLL)
+      <label class="toggle-row">Random top-layer turn
         <input type="checkbox" id="auf" ${s.randomAuf ? 'checked' : ''}></label>
       <label class="toggle-row">Hold time before start
         <select id="hold">${[0, 150, 300, 500].map((v) => `<option value="${v}" ${v === s.holdMs ? 'selected' : ''}>${v} ms</option>`).join('')}</select></label>

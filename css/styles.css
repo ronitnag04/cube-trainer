@@ -72,6 +72,8 @@ body.in-session .tabs { display: none; }
 
 .alg { font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace; word-spacing: 2px; }
 .alg.big { font-size: 18px; margin-top: 2px; }
+/* leading U turn / y rotation of an OLL or PLL algorithm: only lines the cube up */
+.lead { opacity: 0.4; }
 .alg-row + .alg-row { border-top: 0.5px solid var(--sep); margin-top: 10px; padding-top: 10px; }
 
 /* ---- case page: main algorithm + alternates ---- */

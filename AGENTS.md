@@ -61,6 +61,8 @@ tools/                 dev server, test runner, F2L data pipeline, icon generato
 - **Main algorithm:** `store.custom[key]` overrides `item.alg`. Choosing the listed default clears the override. `algOf(item)` resolves it; `displayAlg`/`shownAlg` apply the chosen grouping.
 - **Groupings:** `store.groupings[itemKey][normAlg] = { options: [...], selected }`. Each algorithm row on the case page (main and alternates) has a pencil that opens an inline editor (only brackets, and how each run of same-layer turns is written, may change), plus indented sub-rows to pick or delete a grouping.
 - **My algorithm:** `store.mine[key]`. If it is a grouping of a listed algorithm (`isGroupingOf`), it is saved as a grouping of that algorithm instead.
+- **Resilience to U moves:** practice scrambles do not line the case up. With the "Random top-layer turn" setting on (default), every session case gets a random top-layer offset `auf` (0-3, `U^auf` applied after the setup), for F2L, OLL and PLL. The case preview and the stored algorithm stay aligned; the result card says "Do <U turn> first". F2L: `f2lScramble(item, { auf })` solves the offset state and `setsUpCase(item, scramble, auf)` checks it. OLL/PLL: `scrambleFor(item, auf)`.
+- **Leading U / y (OLL, PLL only):** an algorithm's leading U turns and y rotations only line the cube up. `leadingSetup(text)` splits them off; they are drawn greyed (`algHtml`, class `.lead`) and `describe(alg, extra, set)` leaves them out of `moves` and `rotations`. F2L algorithms are unchanged: their leading U is part of the stored algorithm and is counted.
 - **Setup scramble vs practice scramble:** `scrambleFor()` is the plain inverse (the case page "Setup" card, and OLL/PLL practice). F2L practice uses `f2lScramble()`, which needs the solver in the worker (a few seconds of table building; `warmUp()` is called on the Train screen). It falls back to `scrambleFor()` if the solver fails.
   - **Ordering pitfall (already fixed):** scrambles must be `invertAlg(toFaceMoves(alg))`, never `toFaceMoves(invertAlg(alg))`. Moves after a `y` are relative to the rotated cube.
 
@@ -85,7 +87,7 @@ Current result: 709 algorithms across 164 case/slot pairs. The README has the ex
 
 The tooling is **Windows PowerShell** (the original machine had no Node or Python):
 - Dev server: `powershell -ExecutionPolicy Bypass -File tools/serve.ps1 -Port 8080`, then open http://localhost:8080/. It also accepts `POST /__test-result`, which the test page uses to write `tests/last-run.txt`.
-- Tests: `powershell -ExecutionPolicy Bypass -File tools/run-tests.ps1` (needs the dev server and Chrome or Edge). Or open `/tests/` in a browser; the title shows PASS/FAIL. The current suite has 46 checks:
+- Tests: `powershell -ExecutionPolicy Bypass -File tools/run-tests.ps1` (needs the dev server and Chrome or Edge). Or open `/tests/` in a browser; the title shows PASS/FAIL. The current suite has 49 checks:
   - the engine, and every F2L/OLL/PLL algorithm against its case
   - that every scramble produces the displayed case
   - grouping logic

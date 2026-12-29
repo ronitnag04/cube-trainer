@@ -2,7 +2,7 @@
 import {
   solvedCube, parseAlg, applyAlg, invertAlg, algToString, stickersSolved, toFaceMoves, simplify,
 } from '../js/cube.js';
-import { ITEMS, itemsInSet, caseState, scrambleFor, checkAlg, goalReached, sameAlg, isGroupingOf } from '../js/cases.js';
+import { ITEMS, itemsInSet, caseState, scrambleFor, checkAlg, goalReached, sameAlg, isGroupingOf, leadingSetup, describe } from '../js/cases.js';
 import { ANGLES } from '../js/angles.js';
 import { facelets, f2lScramble, setsUpCase } from '../js/scrambler.js';
 
@@ -203,12 +203,41 @@ void algToString;
   const sample = itemsInSet('f2l').filter((_, i) => i % 23 === 0); // spread over cases and slots
   const started = performance.now();
   const results = [];
-  for (const item of sample) results.push({ item, s: await f2lScramble(item, { timeoutMs: 600000 }) });
-  const ok = results.filter(({ item, s }) => s && setsUpCase(item, s)
-    && !/[xyzMESrludfb]/.test(s) && parseAlg(s).length <= 22 && s !== scrambleFor(item));
-  check(`F2L scrambles: ${sample.length} random-state scrambles set up the case (cross + other slots intact)`,
+  // every top-layer offset (0-3) is exercised: the pair need not line up with its slot
+  for (const [i, item] of sample.entries()) {
+    const auf = i % 4;
+    results.push({ item, auf, s: await f2lScramble(item, { timeoutMs: 600000, auf }) });
+  }
+  const ok = results.filter(({ item, auf, s }) => s && setsUpCase(item, s, auf)
+    && !/[xyzMESrludfb]/.test(s) && parseAlg(s).length <= 22 && s !== scrambleFor(item, auf));
+  check(`F2L scrambles: ${sample.length} random-state scrambles set up the case turned by 0-3 U (cross + other slots intact)`,
     ok.length === sample.length,
-    `${ok.length}/${sample.length} ok in ${Math.round(performance.now() - started)} ms; e.g. ${results[0].item.key}: ${results[0].s}`);
+    `${ok.length}/${sample.length} ok in ${Math.round(performance.now() - started)} ms; e.g. ${results[1].item.key} +${results[1].auf}U: ${results[1].s}`);
+}
+
+// A top-layer turn really moves the pair, and the plain setup scramble honours it
+{
+  const item = itemsInSet('f2l').find((i) => i.key === 'f2l:1:FR'); // pair sits in the top layer
+  const turned = [1, 2, 3].every((k) => setsUpCase(item, scrambleFor(item, k), k) && !setsUpCase(item, scrambleFor(item, k), 0));
+  const every = itemsInSet('f2l').every((i) => [0, 1, 2, 3].every((k) => setsUpCase(i, scrambleFor(i, k), k)));
+  check('F2L scrambles with a U offset: the pair is turned away from its slot, for every item', turned && every);
+}
+
+// Leading U turns and y rotations of OLL/PLL algorithms are setup, not counted
+{
+  const split = (t) => { const { lead, rest } = leadingSetup(t); return `${lead}|${rest}`; };
+  check('leadingSetup splits leading U / y only',
+    split("U (R U' R')") === "U| (R U' R')" && split("y' U2 R U") === "y' U2| R U"
+    && split("(U R) (U' R')") === "(U| R) (U' R')" && split('y x\' R') === "y| x' R"
+    && split("R U R'") === "|R U R'" && split("Uw R") === "|Uw R" && split("U2' R") === "U2'| R"
+    && split("y R U") + split('') === "y| R U|");
+  const oll = describe("y2 R U R'", {}, 'oll');
+  const pll = describe("y' U (R U R')", {}, 'pll');
+  const f2l = describe("U R U' R'", {}, null);
+  check('OLL/PLL do not count leading U / y; F2L is unchanged',
+    oll.moves === 3 && oll.rotations === 0 && pll.moves === 3 && pll.rotations === 0
+    && f2l.moves === 4 && f2l.rotations === 0
+    && describe("x' R U", {}, 'pll').rotations === 1 && describe("R y U", {}, 'oll').rotations === 1);
 }
 
 // ---- report ----
